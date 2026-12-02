@@ -529,3 +529,112 @@ export const ScrollVideoBlock: Block = {
     },
   ],
 };
+
+export const Html5EmbedBlock: Block = {
+  slug: 'html5Embed',
+  labels: {
+    singular: 'HTML5 Code Module',
+    plural: 'HTML5 Code Modules',
+  },
+  fields: [
+    {
+      name: 'title',
+      type: 'text',
+      label: 'Section Title (Optional)',
+      required: false,
+    },
+    {
+      name: 'hideTitle',
+      type: 'checkbox',
+      label: 'Hide Section Title',
+      defaultValue: false,
+    },
+    ...titleStyleFields,
+    {
+      name: 'subtitle',
+      type: 'text',
+      label: 'Section Subtitle (Optional)',
+      required: false,
+    },
+    ...subtitleStyleFields,
+    {
+      name: 'renderMode',
+      type: 'select',
+      label: 'Rendering Mode',
+      defaultValue: 'iframe',
+      options: [
+        {
+          label: 'Isolated HTML5 Sandbox (Full HTML5 / CSS / JS / Canvas)',
+          value: 'iframe',
+        },
+        {
+          label: 'Inline HTML5 (Rendered directly inside page container)',
+          value: 'inline',
+        },
+      ],
+    },
+    {
+      name: 'htmlCode',
+      type: 'code',
+      required: true,
+      label: 'HTML5 Code',
+      admin: {
+        language: 'html',
+        description:
+          'Paste HTML5 markup, inline <style>, <svg>, <video>, or interactive <script> code.',
+      },
+    },
+    {
+      name: 'minHeight',
+      type: 'number',
+      defaultValue: 480,
+      label: 'Minimum Height (px)',
+      admin: {
+        condition: (_, siblingData) =>
+          (siblingData?.renderMode || 'iframe') === 'iframe',
+      },
+    },
+    {
+      name: 'fullWidth',
+      type: 'checkbox',
+      defaultValue: false,
+      label: 'Full-Width Container (Edge-to-Edge)',
+    },
+  ],
+};
+
+export const RichTextSectionBlock: Block = {
+  slug: 'richText',
+  labels: {
+    singular: 'Rich Text Content',
+    plural: 'Rich Text Contents',
+  },
+  fields: [
+    {
+      name: 'title',
+      type: 'text',
+      label: 'Section Title (Optional)',
+      required: false,
+    },
+    {
+      name: 'hideTitle',
+      type: 'checkbox',
+      label: 'Hide Section Title',
+      defaultValue: false,
+    },
+    ...titleStyleFields,
+    {
+      name: 'subtitle',
+      type: 'text',
+      label: 'Section Subtitle (Optional)',
+      required: false,
+    },
+    ...subtitleStyleFields,
+    {
+      name: 'content',
+      type: 'richText',
+      required: true,
+      label: 'Content',
+    },
+  ],
+};

@@ -21,6 +21,7 @@ import { Videos } from './collections/Videos'
 import { Awards } from './collections/Awards'
 import { Catalogs } from './collections/Catalogs'
 import { HomePage } from './globals/HomePage'
+import { IngeniumMatterPage, InfiniteIotPage } from './globals/LightManagementPages'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -60,7 +61,7 @@ export default buildConfig({
   // Use relative paths so Admin API requests match whichever domain (cms.megaman.cc or megaman-backend.vercel.app) is active
   serverURL: '',
   collections: [Users, Media, Products, Projects, Categories, Families, News, Symbols, Skus, Videos, Awards, Catalogs],
-  globals: [HomePage],
+  globals: [HomePage, IngeniumMatterPage, InfiniteIotPage],
   cors: allowedOrigins,
   csrf: allowedOrigins,
   editor: lexicalEditor(),

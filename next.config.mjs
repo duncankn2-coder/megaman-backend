@@ -32,7 +32,7 @@ const nextConfig = {
       },
       {
         // Always serve fresh API responses so on-demand frontend ISR revalidation gets updated CMS data immediately
-        source: '/api/:path(families.*|products.*|globals/home-page.*|categories.*|news.*|awards.*|projects.*|catalogs.*|videos.*)',
+        source: '/api/:path(families.*|products.*|globals/home-page.*|globals/ingenium-matter.*|globals/infinite-iot-lighting.*|categories.*|news.*|awards.*|projects.*|catalogs.*|videos.*)',
         headers: [
           { key: 'Cache-Control', value: 'no-store, must-revalidate' },
         ],
