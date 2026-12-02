@@ -7,6 +7,7 @@ import {
   HighlightProductsBlock,
   InspirationBlock,
   NewsBlock,
+  Html5EmbedBlock,
 } from '../blocks/layoutBlocks';
 
 export const HomePage: GlobalConfig = {
@@ -42,6 +43,7 @@ export const HomePage: GlobalConfig = {
                 HighlightProductsBlock,
                 InspirationBlock,
                 NewsBlock,
+                Html5EmbedBlock,
               ],
             },
           ],
@@ -61,6 +63,7 @@ export const HomePage: GlobalConfig = {
                 HighlightProductsBlock,
                 InspirationBlock,
                 NewsBlock,
+                Html5EmbedBlock,
               ],
             },
           ],
@@ -80,6 +83,7 @@ export const HomePage: GlobalConfig = {
                 HighlightProductsBlock,
                 InspirationBlock,
                 NewsBlock,
+                Html5EmbedBlock,
               ],
             },
           ],

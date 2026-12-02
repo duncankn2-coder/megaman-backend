@@ -1,5 +1,6 @@
 import { CollectionConfig } from 'payload';
 import { revalidateFrontend } from '../utils/revalidateFrontend';
+import { Html5EmbedBlock } from '../blocks/layoutBlocks';
 
 // Projects Collection
 export const Projects: CollectionConfig = {
@@ -151,6 +152,12 @@ export const Projects: CollectionConfig = {
           },
         },
       ],
+    },
+    {
+      name: 'html5Modules',
+      type: 'blocks',
+      label: 'HTML5 Content Modules',
+      blocks: [Html5EmbedBlock],
     },
   ],
 };

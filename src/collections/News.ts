@@ -1,5 +1,6 @@
 import { CollectionConfig } from 'payload';
 import { createRevalidateHooks } from '../utils/revalidateFrontend';
+import { Html5EmbedBlock } from '../blocks/layoutBlocks';
 
 export const News: CollectionConfig = {
   slug: 'news',
@@ -58,6 +59,12 @@ export const News: CollectionConfig = {
       name: 'content',
       type: 'richText',
       label: 'Main Content / Press Release Body',
+    },
+    {
+      name: 'html5Modules',
+      type: 'blocks',
+      label: 'HTML5 Content Modules',
+      blocks: [Html5EmbedBlock],
     },
     {
       name: 'image',
