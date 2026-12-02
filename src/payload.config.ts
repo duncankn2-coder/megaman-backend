@@ -20,6 +20,7 @@ import { Skus } from './collections/Skus'
 import { Videos } from './collections/Videos'
 import { Awards } from './collections/Awards'
 import { Catalogs } from './collections/Catalogs'
+import { Edms } from './collections/Edms'
 import { HomePage } from './globals/HomePage'
 import { IngeniumMatterPage, InfiniteIotPage } from './globals/LightManagementPages'
 
@@ -60,7 +61,7 @@ export default buildConfig({
   },
   // Use relative paths so Admin API requests match whichever domain (cms.megaman.cc or megaman-backend.vercel.app) is active
   serverURL: '',
-  collections: [Users, Media, Products, Projects, Categories, Families, News, Symbols, Skus, Videos, Awards, Catalogs],
+  collections: [Users, Media, Products, Projects, Categories, Families, News, Symbols, Skus, Videos, Awards, Catalogs, Edms],
   globals: [HomePage, IngeniumMatterPage, InfiniteIotPage],
   cors: allowedOrigins,
   csrf: allowedOrigins,
