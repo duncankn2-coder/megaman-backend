@@ -6,7 +6,7 @@ export const News: CollectionConfig = {
   slug: 'news',
   admin: {
     useAsTitle: 'title',
-    defaultColumns: ['title', 'category', 'publishDate'],
+    defaultColumns: ['title', 'category', 'publishDate', 'sites'],
   },
   access: {
     read: () => true, // Allow anyone to read news posts
@@ -30,6 +30,23 @@ export const News: CollectionConfig = {
       type: 'checkbox',
       label: 'Hide Title',
       defaultValue: false,
+    },
+    {
+      name: 'sites',
+      type: 'select',
+      hasMany: true,
+      index: true,
+      label: 'Display on Sites',
+      defaultValue: ['international', 'uk'],
+      options: [
+        { label: 'International Website (megaman.cc)', value: 'international' },
+        { label: 'Hong Kong Website (hk.megaman.cc)', value: 'hk' },
+        { label: 'United Kingdom Website (uk.megaman.cc)', value: 'uk' },
+      ],
+      admin: {
+        position: 'sidebar',
+        description: 'Select which site(s) this news article should be displayed on.',
+      },
     },
     {
       name: 'category',
