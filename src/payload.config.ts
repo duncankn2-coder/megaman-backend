@@ -25,6 +25,26 @@ import { HomePage } from './globals/HomePage'
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
 
+const allowedOrigins = Array.from(
+  new Set(
+    [
+      'http://localhost:3000',
+      'http://localhost:3001',
+      'https://cms.megaman.cc',
+      'https://megaman-backend.vercel.app',
+      'https://megaman-frontend.vercel.app',
+      'https://megaman.cc',
+      'https://www.megaman.cc',
+      'https://hk.megaman.cc',
+      'https://uk.megaman.cc',
+      'https://megamanuk.com',
+      'https://www.megamanuk.com',
+      process.env.PAYLOAD_PUBLIC_SERVER_URL || '',
+      process.env.PAYLOAD_PUBLIC_FRONTEND_URL || '',
+    ].filter(Boolean),
+  ),
+)
+
 export default buildConfig({
   admin: {
     user: Users.slug,
@@ -37,20 +57,12 @@ export default buildConfig({
       ],
     },
   },
-  serverURL: process.env.PAYLOAD_PUBLIC_SERVER_URL || 'http://localhost:3000',
+  // Use relative paths so Admin API requests match whichever domain (cms.megaman.cc or megaman-backend.vercel.app) is active
+  serverURL: '',
   collections: [Users, Media, Products, Projects, Categories, Families, News, Symbols, Skus, Videos, Awards, Catalogs],
   globals: [HomePage],
-  cors: [
-    'http://localhost:3001',
-    'https://megaman-frontend.vercel.app',
-    'https://megaman.cc',
-    'https://www.megaman.cc',
-    'https://hk.megaman.cc',
-    'https://uk.megaman.cc',
-    'https://megamanuk.com',
-    'https://www.megamanuk.com',
-    process.env.PAYLOAD_PUBLIC_FRONTEND_URL || '',
-  ].filter(Boolean),
+  cors: allowedOrigins,
+  csrf: allowedOrigins,
   editor: lexicalEditor(),
   secret: (() => {
     if (!process.env.PAYLOAD_SECRET) {
