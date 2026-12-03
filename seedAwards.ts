@@ -493,7 +493,9 @@ async function main() {
     if (item.logoKey && LOGO_MAP[item.logoKey]) {
       const relativeLogoPath = LOGO_MAP[item.logoKey]; // e.g. /images/awards/2025_2025ESGValueRankings.jpg
       const filename = relativeLogoPath.replace('/images/awards/', ''); // e.g. 2025_2025ESGValueRankings.jpg
-      const localFilePath = path.join('../megaman-frontend/public/images/awards', filename);
+      const backendMediaPath = path.join(process.cwd(), 'public', 'media', filename);
+      const frontendAwardPath = path.join('../megaman-frontend/public/images/awards', filename);
+      const localFilePath = fs.existsSync(backendMediaPath) ? backendMediaPath : frontendAwardPath;
 
       if (mediaCache[filename]) {
         mediaId = mediaCache[filename];
@@ -502,6 +504,7 @@ async function main() {
         if (fs.existsSync(localFilePath)) {
           const buffer = fs.readFileSync(localFilePath);
           const mimeType = getMimeType(filename);
+          const mediaAlt = `Award logo: ${filename}`;
 
           console.log(`Uploading logo ${filename} (${buffer.length} bytes)...`);
           try {
@@ -510,7 +513,7 @@ async function main() {
               collection: 'media',
               where: {
                 alt: {
-                  equals: `Logo for ${item.title}`,
+                  equals: mediaAlt,
                 },
               },
             });
@@ -523,7 +526,7 @@ async function main() {
               const mediaDoc = await payload.create({
                 collection: 'media',
                 data: {
-                  alt: `Logo for ${item.title}`,
+                  alt: mediaAlt,
                   type: 'image',
                 },
                 file: {
