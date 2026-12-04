@@ -1177,7 +1177,7 @@ export interface Catalog {
   title: string;
   hideTitle?: boolean | null;
   description?: string | null;
-  category: 'general' | 'lamps' | 'indoor' | 'outdoor' | 'technical';
+  category: 'general' | 'lamps' | 'luminaires' | 'indoor' | 'outdoor' | 'technical';
   catalogFile: string | Media;
   image?: (string | null) | Media;
   updatedAt: string;

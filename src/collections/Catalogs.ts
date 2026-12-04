@@ -37,6 +37,7 @@ export const Catalogs: CollectionConfig = {
       options: [
         { label: 'General / Corporate', value: 'general' },
         { label: 'Lamps Catalog', value: 'lamps' },
+        { label: 'Luminaires', value: 'luminaires' },
         { label: 'Indoor Lighting Catalog', value: 'indoor' },
         { label: 'Outdoor Lighting Catalog', value: 'outdoor' },
         { label: 'Technical Guide', value: 'technical' },
