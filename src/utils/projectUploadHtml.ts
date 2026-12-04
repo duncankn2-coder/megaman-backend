@@ -57,6 +57,7 @@ export const projectUploadHtml = `<!DOCTYPE html>
     }
     .site-chip input { accent-color: #005288; width: 15px; height: 15px; cursor: pointer; }
     .dropzone {
+      display: block; width: 100%;
       border: 2px dashed #cbd5e1; border-radius: 10px; padding: 28px 20px; text-align: center;
       background: #f8fafc; cursor: pointer; transition: all 0.2s;
     }
