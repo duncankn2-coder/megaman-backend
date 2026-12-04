@@ -1,6 +1,8 @@
 import { CollectionConfig } from 'payload';
 import { revalidateFrontend } from '../utils/revalidateFrontend';
 import { Html5EmbedBlock } from '../blocks/layoutBlocks';
+import { projectUploadHtml } from '../utils/projectUploadHtml';
+import { previewProjectZip, processProjectZipUpload } from '../utils/projectZipImporter';
 
 // Projects Collection
 export const Projects: CollectionConfig = {
@@ -14,6 +16,107 @@ export const Projects: CollectionConfig = {
     update: ({ req }) => !!req.user, // Only authenticated users can update
     delete: ({ req }) => !!req.user, // Only authenticated users can delete
   },
+  endpoints: [
+    {
+      path: '/upload',
+      method: 'get',
+      handler: async () => {
+        return new Response(projectUploadHtml, {
+          status: 200,
+          headers: { 'Content-Type': 'text/html; charset=utf-8' },
+        });
+      },
+    },
+    {
+      path: '/upload',
+      method: 'post',
+      handler: async (req) => {
+        if (!req.user) {
+          return new Response(
+            JSON.stringify({ error: 'Unauthorized. Please log in to CMS first.' }),
+            {
+              status: 401,
+              headers: { 'Content-Type': 'application/json' },
+            },
+          );
+        }
+
+        try {
+          const parsedUrl = new URL(
+            req.url || '/api/projects/upload',
+            'https://megaman-backend.vercel.app',
+          );
+          const formData = await (req as any).formData();
+          const mode = String(
+            parsedUrl.searchParams.get('mode') || formData.get('mode') || 'publish',
+          ).toLowerCase();
+
+          const zipFile = formData.get('zip');
+          if (!(zipFile instanceof Blob) || zipFile.size === 0) {
+            return new Response(JSON.stringify({ error: 'A .zip file is required.' }), {
+              status: 400,
+              headers: { 'Content-Type': 'application/json' },
+            });
+          }
+
+          const zipFilename =
+            typeof (zipFile as any).name === 'string' ? (zipFile as any).name : 'project.zip';
+          const zipBuffer = Buffer.from(await zipFile.arrayBuffer());
+
+          if (mode === 'preview') {
+            const preview = await previewProjectZip(zipBuffer, zipFilename);
+            return new Response(JSON.stringify(preview), {
+              status: 200,
+              headers: { 'Content-Type': 'application/json' },
+            });
+          }
+
+          const rawSites = formData.getAll('sites').map((v: any) => String(v));
+          const title = String(formData.get('title') || '').trim() || undefined;
+          const slug = String(formData.get('slug') || '').trim() || undefined;
+          const location = String(formData.get('location') || '').trim() || undefined;
+          const applicationType =
+            String(formData.get('applicationType') || '').trim() || undefined;
+          const description = String(formData.get('description') || '').trim() || undefined;
+          const includeHtml5Raw = String(formData.get('includeHtml5') ?? 'true').toLowerCase();
+          const includeHtml5 = includeHtml5Raw !== 'false' && includeHtml5Raw !== '0';
+          const htmlCode = formData.has('htmlCode')
+            ? String(formData.get('htmlCode') || '')
+            : undefined;
+          const htmlMinHeight = formData.has('htmlMinHeight')
+            ? Number(formData.get('htmlMinHeight'))
+            : undefined;
+
+          const result = await processProjectZipUpload(req.payload, zipBuffer, {
+            zipFilename,
+            title,
+            slug,
+            location,
+            applicationType,
+            sites: rawSites,
+            description,
+            includeHtml5,
+            htmlCode,
+            htmlMinHeight,
+          });
+
+          return new Response(JSON.stringify(result), {
+            status: 200,
+            headers: { 'Content-Type': 'application/json' },
+          });
+        } catch (error: any) {
+          console.error('Error in /api/projects/upload POST handler:', error);
+          return new Response(
+            JSON.stringify({ error: error?.message || 'Failed to process Project ZIP upload.' }),
+            {
+              status: 400,
+              headers: { 'Content-Type': 'application/json' },
+            },
+          );
+        }
+      },
+    },
+  ],
   hooks: {
     beforeValidate: [
       ({ data }) => {

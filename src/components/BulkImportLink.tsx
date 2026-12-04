@@ -69,7 +69,8 @@ export const BulkImportLink: React.FC = () => {
           background: 'rgba(255, 255, 255, 0.03)',
           border: '1px solid rgba(255, 255, 255, 0.05)',
           transition: 'all 0.2s ease',
-          fontWeight: 500
+          fontWeight: 500,
+          marginBottom: '0.5rem'
         }}
         onMouseEnter={(e) => {
           e.currentTarget.style.background = 'rgba(255, 255, 255, 0.08)';
@@ -84,6 +85,38 @@ export const BulkImportLink: React.FC = () => {
       >
         <span style={{ fontSize: '1.1rem' }}>📧</span>
         <span>eDM ZIP Uploader</span>
+      </a>
+      <a 
+        href="/api/projects/upload" 
+        target="_blank"
+        rel="noopener noreferrer"
+        style={{ 
+          display: 'flex', 
+          alignItems: 'center', 
+          gap: '8px', 
+          padding: '0.65rem 1rem', 
+          fontSize: '0.85rem', 
+          color: '#cbd5e1', 
+          textDecoration: 'none', 
+          borderRadius: '8px', 
+          background: 'rgba(255, 255, 255, 0.03)',
+          border: '1px solid rgba(255, 255, 255, 0.05)',
+          transition: 'all 0.2s ease',
+          fontWeight: 500
+        }}
+        onMouseEnter={(e) => {
+          e.currentTarget.style.background = 'rgba(255, 255, 255, 0.08)';
+          e.currentTarget.style.color = '#ffffff';
+          e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.15)';
+        }}
+        onMouseLeave={(e) => {
+          e.currentTarget.style.background = 'rgba(255, 255, 255, 0.03)';
+          e.currentTarget.style.color = '#cbd5e1';
+          e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.05)';
+        }}
+      >
+        <span style={{ fontSize: '1.1rem' }}>🏗️</span>
+        <span>Project ZIP Uploader</span>
       </a>
     </div>
   )
