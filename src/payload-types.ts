@@ -224,14 +224,14 @@ export interface Product {
    * Specifications will be fetched from the general_data.luminaire collection.
    */
   specifications?:
-    | {
-        [k: string]: unknown;
-      }
-    | unknown[]
-    | string
-    | number
-    | boolean
-    | null;
+  | {
+    [k: string]: unknown;
+  }
+  | unknown[]
+  | string
+  | number
+  | boolean
+  | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -262,32 +262,32 @@ export interface Family {
    * Optionally add custom accessories manually if they are not in Products, or override display details.
    */
   accessories?:
-    | {
-        modelNumber?: string | null;
-        mmCode?: string | null;
-        colour?: string | null;
-        name?: string | null;
-        image?: (string | null) | Media;
-        /**
-         * Optionally link an existing product model in the database.
-         */
-        product?: (string | null) | Product;
-        description?: string | null;
-        id?: string | null;
-      }[]
-    | null;
+  | {
+    modelNumber?: string | null;
+    mmCode?: string | null;
+    colour?: string | null;
+    name?: string | null;
+    image?: (string | null) | Media;
+    /**
+     * Optionally link an existing product model in the database.
+     */
+    product?: (string | null) | Product;
+    description?: string | null;
+    id?: string | null;
+  }[]
+  | null;
   features?:
-    | {
-        feature: string;
-        id?: string | null;
-      }[]
-    | null;
+  | {
+    feature: string;
+    id?: string | null;
+  }[]
+  | null;
   applications?:
-    | {
-        application: string;
-        id?: string | null;
-      }[]
-    | null;
+  | {
+    application: string;
+    id?: string | null;
+  }[]
+  | null;
   symbols?: (string | Symbol)[] | null;
   /**
    * Default user manual or installation guide for this product family. Automatically used across all product models if a product does not have its own manual attached.
@@ -321,157 +321,157 @@ export interface Family {
    * Select which parameters/specifications are active for this family. This controls both the visible dropdown filters and the Technical Configuration spreadsheet columns.
    */
   selectedParameters?:
-    | (
-        | 'mmCode'
-        | 'modelNo'
-        | 'optionCode'
-        | 'colour'
-        | 'wattage'
-        | 'luminousFlux'
-        | 'colourTemperature'
-        | 'cri'
-        | 'efficacy'
-        | 'beamAngle'
-        | 'voltage'
-        | 'frequency'
-        | 'inputCurrent'
-        | 'powerFactor'
-        | 'displacementFactor'
-        | 'thd'
-        | 'inrushCurrent'
-        | 'inrushDuration'
-        | 'maxNoOfLuminaire'
-        | 'mcbB10'
-        | 'mcbB16'
-        | 'mcbC10'
-        | 'mcbC16'
-        | 'surgeProtection'
-        | 'outputVoltage'
-        | 'outputCurrent'
-        | 'colourConsistency'
-        | 'ugr'
-        | 'maxIntensity'
-        | 'cutoffAngle'
-        | 'flickerMetric'
-        | 'svm'
-        | 'photobiologicalRisk'
-        | 'controlGear'
-        | 'connector'
-        | 'dimmingType'
-        | 'dimmingRange'
-        | 'lampBase'
-        | 'length'
-        | 'width'
-        | 'height'
-        | 'diameter'
-        | 'dimensions'
-        | 'recessedCutOut'
-        | 'weight'
-        | 'shape'
-        | 'housingMaterial'
-        | 'diffuserMaterial'
-        | 'mounting'
-        | 'ip'
-        | 'ik'
-        | 'protectionClass'
-        | 'glowWire'
-        | 'operatingTemperature'
-        | 'lifetime'
-        | 'switchingCycles'
-        | 'energyClass'
-        | 'standards'
-        | 'symbols'
-        | 'emergencyPower'
-        | 'emergencyDuration'
-        | 'emergencyBattery'
-        | 'emergencyLumen'
-      )[]
-    | null;
+  | (
+    | 'mmCode'
+    | 'modelNo'
+    | 'optionCode'
+    | 'colour'
+    | 'wattage'
+    | 'luminousFlux'
+    | 'colourTemperature'
+    | 'cri'
+    | 'efficacy'
+    | 'beamAngle'
+    | 'voltage'
+    | 'frequency'
+    | 'inputCurrent'
+    | 'powerFactor'
+    | 'displacementFactor'
+    | 'thd'
+    | 'inrushCurrent'
+    | 'inrushDuration'
+    | 'maxNoOfLuminaire'
+    | 'mcbB10'
+    | 'mcbB16'
+    | 'mcbC10'
+    | 'mcbC16'
+    | 'surgeProtection'
+    | 'outputVoltage'
+    | 'outputCurrent'
+    | 'colourConsistency'
+    | 'ugr'
+    | 'maxIntensity'
+    | 'cutoffAngle'
+    | 'flickerMetric'
+    | 'svm'
+    | 'photobiologicalRisk'
+    | 'controlGear'
+    | 'connector'
+    | 'dimmingType'
+    | 'dimmingRange'
+    | 'lampBase'
+    | 'length'
+    | 'width'
+    | 'height'
+    | 'diameter'
+    | 'dimensions'
+    | 'recessedCutOut'
+    | 'weight'
+    | 'shape'
+    | 'housingMaterial'
+    | 'diffuserMaterial'
+    | 'mounting'
+    | 'ip'
+    | 'ik'
+    | 'protectionClass'
+    | 'glowWire'
+    | 'operatingTemperature'
+    | 'lifetime'
+    | 'switchingCycles'
+    | 'energyClass'
+    | 'standards'
+    | 'symbols'
+    | 'emergencyPower'
+    | 'emergencyDuration'
+    | 'emergencyBattery'
+    | 'emergencyLumen'
+  )[]
+  | null;
   layout?:
-    | (
-        | {
-            title?: string | null;
-            hideTitle?: boolean | null;
-            titleColor?: ('default' | 'dark' | 'white' | 'blue' | 'muted' | 'custom') | null;
-            titleCustomColor?: string | null;
-            titleSize?: ('default' | 'sm' | 'md' | 'lg' | 'xl' | '2xl') | null;
-            subtitle?: string | null;
-            subtitleColor?: ('default' | 'blue' | 'dark' | 'white' | 'muted' | 'custom') | null;
-            subtitleCustomColor?: string | null;
-            subtitleSize?: ('default' | 'sm' | 'md' | 'lg') | null;
-            content?: string | null;
-            image?: (string | null) | Media;
-            linkText?: string | null;
-            linkUrl?: string | null;
-            layout?: ('grid' | 'split-left' | 'split-right') | null;
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'editorial';
-          }
-        | {
-            title?: string | null;
-            hideTitle?: boolean | null;
-            titleColor?: ('default' | 'dark' | 'white' | 'blue' | 'muted' | 'custom') | null;
-            titleCustomColor?: string | null;
-            titleSize?: ('default' | 'sm' | 'md' | 'lg' | 'xl' | '2xl') | null;
-            subtitle?: string | null;
-            subtitleColor?: ('default' | 'blue' | 'dark' | 'white' | 'muted' | 'custom') | null;
-            subtitleCustomColor?: string | null;
-            subtitleSize?: ('default' | 'sm' | 'md' | 'lg') | null;
-            products: (string | Product)[];
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'highlightProducts';
-          }
-        | {
-            title?: string | null;
-            hideTitle?: boolean | null;
-            titleColor?: ('default' | 'dark' | 'white' | 'blue' | 'muted' | 'custom') | null;
-            titleCustomColor?: string | null;
-            titleSize?: ('default' | 'sm' | 'md' | 'lg' | 'xl' | '2xl') | null;
-            subtitle?: string | null;
-            subtitleColor?: ('default' | 'blue' | 'dark' | 'white' | 'muted' | 'custom') | null;
-            subtitleCustomColor?: string | null;
-            subtitleSize?: ('default' | 'sm' | 'md' | 'lg') | null;
-            projects: (string | Project)[];
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'inspiration';
-          }
-        | {
-            title?: string | null;
-            hideTitle?: boolean | null;
-            titleColor?: ('default' | 'dark' | 'white' | 'blue' | 'muted' | 'custom') | null;
-            titleCustomColor?: string | null;
-            titleSize?: ('default' | 'sm' | 'md' | 'lg' | 'xl' | '2xl') | null;
-            subtitle?: string | null;
-            subtitleColor?: ('default' | 'blue' | 'dark' | 'white' | 'muted' | 'custom') | null;
-            subtitleCustomColor?: string | null;
-            subtitleSize?: ('default' | 'sm' | 'md' | 'lg') | null;
-            video?: (string | null) | Media;
-            mobileVideo?: (string | null) | Media;
-            captions?:
-              | {
-                  title?: string | null;
-                  hideTitle?: boolean | null;
-                  titleColor?: ('default' | 'dark' | 'white' | 'blue' | 'muted' | 'custom') | null;
-                  titleCustomColor?: string | null;
-                  titleSize?: ('default' | 'sm' | 'md' | 'lg' | 'xl' | '2xl') | null;
-                  content?: string | null;
-                  align?: ('left' | 'center' | 'right') | null;
-                  startPercent?: number | null;
-                  endPercent?: number | null;
-                  linkText?: string | null;
-                  linkUrl?: string | null;
-                  id?: string | null;
-                }[]
-              | null;
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'scrollVideo';
-          }
-      )[]
-    | null;
+  | (
+    | {
+      title?: string | null;
+      hideTitle?: boolean | null;
+      titleColor?: ('default' | 'dark' | 'white' | 'blue' | 'muted' | 'custom') | null;
+      titleCustomColor?: string | null;
+      titleSize?: ('default' | 'sm' | 'md' | 'lg' | 'xl' | '2xl') | null;
+      subtitle?: string | null;
+      subtitleColor?: ('default' | 'blue' | 'dark' | 'white' | 'muted' | 'custom') | null;
+      subtitleCustomColor?: string | null;
+      subtitleSize?: ('default' | 'sm' | 'md' | 'lg') | null;
+      content?: string | null;
+      image?: (string | null) | Media;
+      linkText?: string | null;
+      linkUrl?: string | null;
+      layout?: ('grid' | 'split-left' | 'split-right') | null;
+      id?: string | null;
+      blockName?: string | null;
+      blockType: 'editorial';
+    }
+    | {
+      title?: string | null;
+      hideTitle?: boolean | null;
+      titleColor?: ('default' | 'dark' | 'white' | 'blue' | 'muted' | 'custom') | null;
+      titleCustomColor?: string | null;
+      titleSize?: ('default' | 'sm' | 'md' | 'lg' | 'xl' | '2xl') | null;
+      subtitle?: string | null;
+      subtitleColor?: ('default' | 'blue' | 'dark' | 'white' | 'muted' | 'custom') | null;
+      subtitleCustomColor?: string | null;
+      subtitleSize?: ('default' | 'sm' | 'md' | 'lg') | null;
+      products: (string | Product)[];
+      id?: string | null;
+      blockName?: string | null;
+      blockType: 'highlightProducts';
+    }
+    | {
+      title?: string | null;
+      hideTitle?: boolean | null;
+      titleColor?: ('default' | 'dark' | 'white' | 'blue' | 'muted' | 'custom') | null;
+      titleCustomColor?: string | null;
+      titleSize?: ('default' | 'sm' | 'md' | 'lg' | 'xl' | '2xl') | null;
+      subtitle?: string | null;
+      subtitleColor?: ('default' | 'blue' | 'dark' | 'white' | 'muted' | 'custom') | null;
+      subtitleCustomColor?: string | null;
+      subtitleSize?: ('default' | 'sm' | 'md' | 'lg') | null;
+      projects: (string | Project)[];
+      id?: string | null;
+      blockName?: string | null;
+      blockType: 'inspiration';
+    }
+    | {
+      title?: string | null;
+      hideTitle?: boolean | null;
+      titleColor?: ('default' | 'dark' | 'white' | 'blue' | 'muted' | 'custom') | null;
+      titleCustomColor?: string | null;
+      titleSize?: ('default' | 'sm' | 'md' | 'lg' | 'xl' | '2xl') | null;
+      subtitle?: string | null;
+      subtitleColor?: ('default' | 'blue' | 'dark' | 'white' | 'muted' | 'custom') | null;
+      subtitleCustomColor?: string | null;
+      subtitleSize?: ('default' | 'sm' | 'md' | 'lg') | null;
+      video?: (string | null) | Media;
+      mobileVideo?: (string | null) | Media;
+      captions?:
+      | {
+        title?: string | null;
+        hideTitle?: boolean | null;
+        titleColor?: ('default' | 'dark' | 'white' | 'blue' | 'muted' | 'custom') | null;
+        titleCustomColor?: string | null;
+        titleSize?: ('default' | 'sm' | 'md' | 'lg' | 'xl' | '2xl') | null;
+        content?: string | null;
+        align?: ('left' | 'center' | 'right') | null;
+        startPercent?: number | null;
+        endPercent?: number | null;
+        linkText?: string | null;
+        linkUrl?: string | null;
+        id?: string | null;
+      }[]
+      | null;
+      id?: string | null;
+      blockName?: string | null;
+      blockType: 'scrollVideo';
+    }
+  )[]
+  | null;
   /**
    * Configure multi-page family datasheet layouts, tables, parameters, and content for this family.
    */
@@ -496,483 +496,483 @@ export interface Family {
      * Add specification tables, custom Word editor content, drawings, photometrics, or page breaks freely in any order. Drag to reorder sections.
      */
     sections?:
-      | (
-          | {
-              /**
-               * e.g. "Standard Luminaires", "Technical & Electrical Specifications", "General Characteristics"
-               */
-              tableName: string;
-              /**
-               * Horizontal (columns) or Vertical (rows).
-               */
-              tableType: 'horizontal' | 'vertical';
-              /**
-               * Optional footnote at the bottom of the table (e.g. "*Tolerance +/- 10% on luminous flux")
-               */
-              tableFootnote?: string | null;
-              /**
-               * Optional note displayed below the table title (e.g. "Operating at 220-240V, 50/60Hz, Ra80")
-               */
-              tableDescription?: string | null;
-              /**
-               * Select parameters to display. For horizontal tables, these are the column headers. For vertical tables, these are the row headers.
-               */
-              selectedParameters?:
-                | (
-                    | 'mmCode'
-                    | 'modelNo'
-                    | 'optionCode'
-                    | 'colour'
-                    | 'wattage'
-                    | 'luminousFlux'
-                    | 'colourTemperature'
-                    | 'cri'
-                    | 'efficacy'
-                    | 'beamAngle'
-                    | 'voltage'
-                    | 'frequency'
-                    | 'inputCurrent'
-                    | 'powerFactor'
-                    | 'displacementFactor'
-                    | 'thd'
-                    | 'inrushCurrent'
-                    | 'inrushDuration'
-                    | 'maxNoOfLuminaire'
-                    | 'mcbB10'
-                    | 'mcbB16'
-                    | 'mcbC10'
-                    | 'mcbC16'
-                    | 'surgeProtection'
-                    | 'outputVoltage'
-                    | 'outputCurrent'
-                    | 'colourConsistency'
-                    | 'ugr'
-                    | 'maxIntensity'
-                    | 'cutoffAngle'
-                    | 'flickerMetric'
-                    | 'svm'
-                    | 'photobiologicalRisk'
-                    | 'controlGear'
-                    | 'connector'
-                    | 'dimmingType'
-                    | 'dimmingRange'
-                    | 'lampBase'
-                    | 'length'
-                    | 'width'
-                    | 'height'
-                    | 'diameter'
-                    | 'dimensions'
-                    | 'recessedCutOut'
-                    | 'weight'
-                    | 'shape'
-                    | 'housingMaterial'
-                    | 'diffuserMaterial'
-                    | 'mounting'
-                    | 'ip'
-                    | 'ik'
-                    | 'protectionClass'
-                    | 'glowWire'
-                    | 'operatingTemperature'
-                    | 'lifetime'
-                    | 'switchingCycles'
-                    | 'energyClass'
-                    | 'standards'
-                    | 'symbols'
-                    | 'emergencyPower'
-                    | 'emergencyDuration'
-                    | 'emergencyBattery'
-                    | 'emergencyLumen'
-                  )[]
-                | null;
-              /**
-               * Optional custom parameter-value rows for vertical tables (Parameter header in 1st column, Value in 2nd column).
-               */
-              customRows?:
-                | {
-                    parameter: string;
-                    value: string;
-                    id?: string | null;
-                  }[]
-                | null;
-              id?: string | null;
-              blockName?: string | null;
-              blockType: 'datasheetTable';
-            }
-          | {
-              /**
-               * Optional heading displayed above your custom Word-style content.
-               */
-              title?: string | null;
-              /**
-               * Position relative to specification tables
-               */
-              placement?: ('auto' | 'top' | 'bottom') | null;
-              /**
-               * Lower number appears first on the page.
-               */
-              displayPriority?: number | null;
-              /**
-               * Word-style rich text editor. Create custom tables, format text, and paste/insert images.
-               */
-              content: {
-                root: {
-                  type: string;
-                  children: {
-                    type: string;
-                    version: number;
-                    [k: string]: unknown;
-                  }[];
-                  direction: ('ltr' | 'rtl') | null;
-                  format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-                  indent: number;
-                  version: number;
-                };
-                [k: string]: unknown;
-              };
-              content_html?: string | null;
-              id?: string | null;
-              blockName?: string | null;
-              blockType: 'datasheetCustomContent';
-            }
-          | {
-              title?: string | null;
-              /**
-               * Position relative to specification tables
-               */
-              placement?: ('auto' | 'top' | 'bottom') | null;
-              /**
-               * Lower number appears first on the page.
-               */
-              displayPriority?: number | null;
-              image: string | Media;
-              caption?: string | null;
-              id?: string | null;
-              blockName?: string | null;
-              blockType: 'datasheetDrawing';
-            }
-          | {
-              title?: string | null;
-              /**
-               * Position relative to specification tables
-               */
-              placement?: ('auto' | 'top' | 'bottom') | null;
-              /**
-               * Lower number appears first on the page.
-               */
-              displayPriority?: number | null;
-              image: string | Media;
-              caption?: string | null;
-              id?: string | null;
-              blockName?: string | null;
-              blockType: 'datasheetPhotometry';
-            }
-          | {
-              title?: string | null;
-              /**
-               * Position relative to specification tables
-               */
-              placement?: ('auto' | 'top' | 'bottom') | null;
-              /**
-               * Lower number appears first on the page.
-               */
-              displayPriority?: number | null;
-              items?:
-                | {
-                    feature: string;
-                    id?: string | null;
-                  }[]
-                | null;
-              id?: string | null;
-              blockName?: string | null;
-              blockType: 'datasheetFeatures';
-            }
-          | {
-              title?: string | null;
-              /**
-               * Position relative to specification tables
-               */
-              placement?: ('auto' | 'top' | 'bottom') | null;
-              /**
-               * Lower number appears first on the page.
-               */
-              displayPriority?: number | null;
-              symbols?: (string | Symbol)[] | null;
-              id?: string | null;
-              blockName?: string | null;
-              blockType: 'datasheetSymbols';
-            }
-          | {
-              title?: string | null;
-              /**
-               * Position relative to specification tables
-               */
-              placement?: ('auto' | 'top' | 'bottom') | null;
-              /**
-               * Lower number appears first on the page.
-               */
-              displayPriority?: number | null;
-              content: string;
-              id?: string | null;
-              blockName?: string | null;
-              blockType: 'datasheetText';
-            }
-          | {
-              /**
-               * Inserts an explicit A4 page break here. Content added below this section will start on the next page.
-               */
-              note?: string | null;
-              id?: string | null;
-              blockName?: string | null;
-              blockType: 'datasheetPageBreak';
-            }
+    | (
+      | {
+        /**
+         * e.g. "Standard Luminaires", "Technical & Electrical Specifications", "General Characteristics"
+         */
+        tableName: string;
+        /**
+         * Horizontal (columns) or Vertical (rows).
+         */
+        tableType: 'horizontal' | 'vertical';
+        /**
+         * Optional footnote at the bottom of the table (e.g. "*Tolerance +/- 10% on luminous flux")
+         */
+        tableFootnote?: string | null;
+        /**
+         * Optional note displayed below the table title (e.g. "Operating at 220-240V, 50/60Hz, Ra80")
+         */
+        tableDescription?: string | null;
+        /**
+         * Select parameters to display. For horizontal tables, these are the column headers. For vertical tables, these are the row headers.
+         */
+        selectedParameters?:
+        | (
+          | 'mmCode'
+          | 'modelNo'
+          | 'optionCode'
+          | 'colour'
+          | 'wattage'
+          | 'luminousFlux'
+          | 'colourTemperature'
+          | 'cri'
+          | 'efficacy'
+          | 'beamAngle'
+          | 'voltage'
+          | 'frequency'
+          | 'inputCurrent'
+          | 'powerFactor'
+          | 'displacementFactor'
+          | 'thd'
+          | 'inrushCurrent'
+          | 'inrushDuration'
+          | 'maxNoOfLuminaire'
+          | 'mcbB10'
+          | 'mcbB16'
+          | 'mcbC10'
+          | 'mcbC16'
+          | 'surgeProtection'
+          | 'outputVoltage'
+          | 'outputCurrent'
+          | 'colourConsistency'
+          | 'ugr'
+          | 'maxIntensity'
+          | 'cutoffAngle'
+          | 'flickerMetric'
+          | 'svm'
+          | 'photobiologicalRisk'
+          | 'controlGear'
+          | 'connector'
+          | 'dimmingType'
+          | 'dimmingRange'
+          | 'lampBase'
+          | 'length'
+          | 'width'
+          | 'height'
+          | 'diameter'
+          | 'dimensions'
+          | 'recessedCutOut'
+          | 'weight'
+          | 'shape'
+          | 'housingMaterial'
+          | 'diffuserMaterial'
+          | 'mounting'
+          | 'ip'
+          | 'ik'
+          | 'protectionClass'
+          | 'glowWire'
+          | 'operatingTemperature'
+          | 'lifetime'
+          | 'switchingCycles'
+          | 'energyClass'
+          | 'standards'
+          | 'symbols'
+          | 'emergencyPower'
+          | 'emergencyDuration'
+          | 'emergencyBattery'
+          | 'emergencyLumen'
         )[]
-      | null;
+        | null;
+        /**
+         * Optional custom parameter-value rows for vertical tables (Parameter header in 1st column, Value in 2nd column).
+         */
+        customRows?:
+        | {
+          parameter: string;
+          value: string;
+          id?: string | null;
+        }[]
+        | null;
+        id?: string | null;
+        blockName?: string | null;
+        blockType: 'datasheetTable';
+      }
+      | {
+        /**
+         * Optional heading displayed above your custom Word-style content.
+         */
+        title?: string | null;
+        /**
+         * Position relative to specification tables
+         */
+        placement?: ('auto' | 'top' | 'bottom') | null;
+        /**
+         * Lower number appears first on the page.
+         */
+        displayPriority?: number | null;
+        /**
+         * Word-style rich text editor. Create custom tables, format text, and paste/insert images.
+         */
+        content: {
+          root: {
+            type: string;
+            children: {
+              type: string;
+              version: number;
+              [k: string]: unknown;
+            }[];
+            direction: ('ltr' | 'rtl') | null;
+            format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+            indent: number;
+            version: number;
+          };
+          [k: string]: unknown;
+        };
+        content_html?: string | null;
+        id?: string | null;
+        blockName?: string | null;
+        blockType: 'datasheetCustomContent';
+      }
+      | {
+        title?: string | null;
+        /**
+         * Position relative to specification tables
+         */
+        placement?: ('auto' | 'top' | 'bottom') | null;
+        /**
+         * Lower number appears first on the page.
+         */
+        displayPriority?: number | null;
+        image: string | Media;
+        caption?: string | null;
+        id?: string | null;
+        blockName?: string | null;
+        blockType: 'datasheetDrawing';
+      }
+      | {
+        title?: string | null;
+        /**
+         * Position relative to specification tables
+         */
+        placement?: ('auto' | 'top' | 'bottom') | null;
+        /**
+         * Lower number appears first on the page.
+         */
+        displayPriority?: number | null;
+        image: string | Media;
+        caption?: string | null;
+        id?: string | null;
+        blockName?: string | null;
+        blockType: 'datasheetPhotometry';
+      }
+      | {
+        title?: string | null;
+        /**
+         * Position relative to specification tables
+         */
+        placement?: ('auto' | 'top' | 'bottom') | null;
+        /**
+         * Lower number appears first on the page.
+         */
+        displayPriority?: number | null;
+        items?:
+        | {
+          feature: string;
+          id?: string | null;
+        }[]
+        | null;
+        id?: string | null;
+        blockName?: string | null;
+        blockType: 'datasheetFeatures';
+      }
+      | {
+        title?: string | null;
+        /**
+         * Position relative to specification tables
+         */
+        placement?: ('auto' | 'top' | 'bottom') | null;
+        /**
+         * Lower number appears first on the page.
+         */
+        displayPriority?: number | null;
+        symbols?: (string | Symbol)[] | null;
+        id?: string | null;
+        blockName?: string | null;
+        blockType: 'datasheetSymbols';
+      }
+      | {
+        title?: string | null;
+        /**
+         * Position relative to specification tables
+         */
+        placement?: ('auto' | 'top' | 'bottom') | null;
+        /**
+         * Lower number appears first on the page.
+         */
+        displayPriority?: number | null;
+        content: string;
+        id?: string | null;
+        blockName?: string | null;
+        blockType: 'datasheetText';
+      }
+      | {
+        /**
+         * Inserts an explicit A4 page break here. Content added below this section will start on the next page.
+         */
+        note?: string | null;
+        id?: string | null;
+        blockName?: string | null;
+        blockType: 'datasheetPageBreak';
+      }
+    )[]
+    | null;
     /**
      * Older multi-page layout. The unified "Datasheet Sections" field above is recommended.
      */
     pages?:
+    | {
+      pageNumber?: number | null;
+      /**
+       * Choose whether Specification Tables or Custom Word Editor content appears first on this page.
+       */
+      sectionOrder?: ('tablesFirst' | 'customContentFirst' | 'byPriority') | null;
+      /**
+       * Add technical tables to this page, set their names, and select which parameters are displayed.
+       */
+      tables?:
       | {
-          pageNumber?: number | null;
-          /**
-           * Choose whether Specification Tables or Custom Word Editor content appears first on this page.
-           */
-          sectionOrder?: ('tablesFirst' | 'customContentFirst' | 'byPriority') | null;
-          /**
-           * Add technical tables to this page, set their names, and select which parameters are displayed.
-           */
-          tables?:
-            | {
-                /**
-                 * Horizontal (top header matrix) or Vertical (1st column header).
-                 */
-                tableType: 'horizontal' | 'vertical';
-                /**
-                 * Lower number appears first relative to other sections.
-                 */
-                displayPriority?: number | null;
-                /**
-                 * e.g. "Standard Luminaires", "Technical & Electrical Specifications", "General Characteristics"
-                 */
-                tableName: string;
-                /**
-                 * Optional note displayed below the table title (e.g. "Operating at 220-240V, 50/60Hz, Ra80")
-                 */
-                tableDescription?: string | null;
-                /**
-                 * Select parameters to display. For horizontal tables, these are the column headers. For vertical tables, these are the row headers in the first column.
-                 */
-                selectedParameters?:
-                  | (
-                      | 'mmCode'
-                      | 'modelNo'
-                      | 'optionCode'
-                      | 'colour'
-                      | 'wattage'
-                      | 'luminousFlux'
-                      | 'colourTemperature'
-                      | 'cri'
-                      | 'efficacy'
-                      | 'beamAngle'
-                      | 'voltage'
-                      | 'frequency'
-                      | 'inputCurrent'
-                      | 'powerFactor'
-                      | 'displacementFactor'
-                      | 'thd'
-                      | 'inrushCurrent'
-                      | 'inrushDuration'
-                      | 'maxNoOfLuminaire'
-                      | 'mcbB10'
-                      | 'mcbB16'
-                      | 'mcbC10'
-                      | 'mcbC16'
-                      | 'surgeProtection'
-                      | 'outputVoltage'
-                      | 'outputCurrent'
-                      | 'colourConsistency'
-                      | 'ugr'
-                      | 'maxIntensity'
-                      | 'cutoffAngle'
-                      | 'flickerMetric'
-                      | 'svm'
-                      | 'photobiologicalRisk'
-                      | 'controlGear'
-                      | 'connector'
-                      | 'dimmingType'
-                      | 'dimmingRange'
-                      | 'lampBase'
-                      | 'length'
-                      | 'width'
-                      | 'height'
-                      | 'diameter'
-                      | 'dimensions'
-                      | 'recessedCutOut'
-                      | 'weight'
-                      | 'shape'
-                      | 'housingMaterial'
-                      | 'diffuserMaterial'
-                      | 'mounting'
-                      | 'ip'
-                      | 'ik'
-                      | 'protectionClass'
-                      | 'glowWire'
-                      | 'operatingTemperature'
-                      | 'lifetime'
-                      | 'switchingCycles'
-                      | 'energyClass'
-                      | 'standards'
-                      | 'symbols'
-                      | 'emergencyPower'
-                      | 'emergencyDuration'
-                      | 'emergencyBattery'
-                      | 'emergencyLumen'
-                    )[]
-                  | null;
-                /**
-                 * Optional custom parameter-value rows for vertical tables (Parameter header in 1st column, Value in 2nd column).
-                 */
-                customRows?:
-                  | {
-                      parameter: string;
-                      value: string;
-                      id?: string | null;
-                    }[]
-                  | null;
-                /**
-                 * Optional footnote at the bottom of the table (e.g. "*Tolerance +/- 10% on luminous flux")
-                 */
-                tableFootnote?: string | null;
-                id?: string | null;
-              }[]
-            | null;
-          /**
-           * Add optional diagrams, drawings, feature highlights, or notes to this datasheet page.
-           */
-          pageContents?:
-            | (
-                | {
-                    /**
-                     * Optional heading displayed above your custom Word-style content.
-                     */
-                    title?: string | null;
-                    /**
-                     * Position relative to specification tables
-                     */
-                    placement?: ('auto' | 'top' | 'bottom') | null;
-                    /**
-                     * Lower number appears first on the page.
-                     */
-                    displayPriority?: number | null;
-                    /**
-                     * Word-style rich text editor. Create custom tables, format text, and paste/insert images.
-                     */
-                    content: {
-                      root: {
-                        type: string;
-                        children: {
-                          type: string;
-                          version: number;
-                          [k: string]: unknown;
-                        }[];
-                        direction: ('ltr' | 'rtl') | null;
-                        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-                        indent: number;
-                        version: number;
-                      };
-                      [k: string]: unknown;
-                    };
-                    content_html?: string | null;
-                    id?: string | null;
-                    blockName?: string | null;
-                    blockType: 'datasheetCustomContent';
-                  }
-                | {
-                    title?: string | null;
-                    /**
-                     * Position relative to specification tables
-                     */
-                    placement?: ('auto' | 'top' | 'bottom') | null;
-                    /**
-                     * Lower number appears first on the page.
-                     */
-                    displayPriority?: number | null;
-                    content: string;
-                    id?: string | null;
-                    blockName?: string | null;
-                    blockType: 'datasheetText';
-                  }
-                | {
-                    title?: string | null;
-                    /**
-                     * Position relative to specification tables
-                     */
-                    placement?: ('auto' | 'top' | 'bottom') | null;
-                    /**
-                     * Lower number appears first on the page.
-                     */
-                    displayPriority?: number | null;
-                    image: string | Media;
-                    caption?: string | null;
-                    id?: string | null;
-                    blockName?: string | null;
-                    blockType: 'datasheetDrawing';
-                  }
-                | {
-                    title?: string | null;
-                    /**
-                     * Position relative to specification tables
-                     */
-                    placement?: ('auto' | 'top' | 'bottom') | null;
-                    /**
-                     * Lower number appears first on the page.
-                     */
-                    displayPriority?: number | null;
-                    image: string | Media;
-                    caption?: string | null;
-                    id?: string | null;
-                    blockName?: string | null;
-                    blockType: 'datasheetPhotometry';
-                  }
-                | {
-                    title?: string | null;
-                    /**
-                     * Position relative to specification tables
-                     */
-                    placement?: ('auto' | 'top' | 'bottom') | null;
-                    /**
-                     * Lower number appears first on the page.
-                     */
-                    displayPriority?: number | null;
-                    items?:
-                      | {
-                          feature: string;
-                          id?: string | null;
-                        }[]
-                      | null;
-                    id?: string | null;
-                    blockName?: string | null;
-                    blockType: 'datasheetFeatures';
-                  }
-                | {
-                    title?: string | null;
-                    /**
-                     * Position relative to specification tables
-                     */
-                    placement?: ('auto' | 'top' | 'bottom') | null;
-                    /**
-                     * Lower number appears first on the page.
-                     */
-                    displayPriority?: number | null;
-                    symbols?: (string | Symbol)[] | null;
-                    id?: string | null;
-                    blockName?: string | null;
-                    blockType: 'datasheetSymbols';
-                  }
-              )[]
-            | null;
+        /**
+         * Horizontal (top header matrix) or Vertical (1st column header).
+         */
+        tableType: 'horizontal' | 'vertical';
+        /**
+         * Lower number appears first relative to other sections.
+         */
+        displayPriority?: number | null;
+        /**
+         * e.g. "Standard Luminaires", "Technical & Electrical Specifications", "General Characteristics"
+         */
+        tableName: string;
+        /**
+         * Optional note displayed below the table title (e.g. "Operating at 220-240V, 50/60Hz, Ra80")
+         */
+        tableDescription?: string | null;
+        /**
+         * Select parameters to display. For horizontal tables, these are the column headers. For vertical tables, these are the row headers in the first column.
+         */
+        selectedParameters?:
+        | (
+          | 'mmCode'
+          | 'modelNo'
+          | 'optionCode'
+          | 'colour'
+          | 'wattage'
+          | 'luminousFlux'
+          | 'colourTemperature'
+          | 'cri'
+          | 'efficacy'
+          | 'beamAngle'
+          | 'voltage'
+          | 'frequency'
+          | 'inputCurrent'
+          | 'powerFactor'
+          | 'displacementFactor'
+          | 'thd'
+          | 'inrushCurrent'
+          | 'inrushDuration'
+          | 'maxNoOfLuminaire'
+          | 'mcbB10'
+          | 'mcbB16'
+          | 'mcbC10'
+          | 'mcbC16'
+          | 'surgeProtection'
+          | 'outputVoltage'
+          | 'outputCurrent'
+          | 'colourConsistency'
+          | 'ugr'
+          | 'maxIntensity'
+          | 'cutoffAngle'
+          | 'flickerMetric'
+          | 'svm'
+          | 'photobiologicalRisk'
+          | 'controlGear'
+          | 'connector'
+          | 'dimmingType'
+          | 'dimmingRange'
+          | 'lampBase'
+          | 'length'
+          | 'width'
+          | 'height'
+          | 'diameter'
+          | 'dimensions'
+          | 'recessedCutOut'
+          | 'weight'
+          | 'shape'
+          | 'housingMaterial'
+          | 'diffuserMaterial'
+          | 'mounting'
+          | 'ip'
+          | 'ik'
+          | 'protectionClass'
+          | 'glowWire'
+          | 'operatingTemperature'
+          | 'lifetime'
+          | 'switchingCycles'
+          | 'energyClass'
+          | 'standards'
+          | 'symbols'
+          | 'emergencyPower'
+          | 'emergencyDuration'
+          | 'emergencyBattery'
+          | 'emergencyLumen'
+        )[]
+        | null;
+        /**
+         * Optional custom parameter-value rows for vertical tables (Parameter header in 1st column, Value in 2nd column).
+         */
+        customRows?:
+        | {
+          parameter: string;
+          value: string;
           id?: string | null;
         }[]
+        | null;
+        /**
+         * Optional footnote at the bottom of the table (e.g. "*Tolerance +/- 10% on luminous flux")
+         */
+        tableFootnote?: string | null;
+        id?: string | null;
+      }[]
       | null;
+      /**
+       * Add optional diagrams, drawings, feature highlights, or notes to this datasheet page.
+       */
+      pageContents?:
+      | (
+        | {
+          /**
+           * Optional heading displayed above your custom Word-style content.
+           */
+          title?: string | null;
+          /**
+           * Position relative to specification tables
+           */
+          placement?: ('auto' | 'top' | 'bottom') | null;
+          /**
+           * Lower number appears first on the page.
+           */
+          displayPriority?: number | null;
+          /**
+           * Word-style rich text editor. Create custom tables, format text, and paste/insert images.
+           */
+          content: {
+            root: {
+              type: string;
+              children: {
+                type: string;
+                version: number;
+                [k: string]: unknown;
+              }[];
+              direction: ('ltr' | 'rtl') | null;
+              format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+              indent: number;
+              version: number;
+            };
+            [k: string]: unknown;
+          };
+          content_html?: string | null;
+          id?: string | null;
+          blockName?: string | null;
+          blockType: 'datasheetCustomContent';
+        }
+        | {
+          title?: string | null;
+          /**
+           * Position relative to specification tables
+           */
+          placement?: ('auto' | 'top' | 'bottom') | null;
+          /**
+           * Lower number appears first on the page.
+           */
+          displayPriority?: number | null;
+          content: string;
+          id?: string | null;
+          blockName?: string | null;
+          blockType: 'datasheetText';
+        }
+        | {
+          title?: string | null;
+          /**
+           * Position relative to specification tables
+           */
+          placement?: ('auto' | 'top' | 'bottom') | null;
+          /**
+           * Lower number appears first on the page.
+           */
+          displayPriority?: number | null;
+          image: string | Media;
+          caption?: string | null;
+          id?: string | null;
+          blockName?: string | null;
+          blockType: 'datasheetDrawing';
+        }
+        | {
+          title?: string | null;
+          /**
+           * Position relative to specification tables
+           */
+          placement?: ('auto' | 'top' | 'bottom') | null;
+          /**
+           * Lower number appears first on the page.
+           */
+          displayPriority?: number | null;
+          image: string | Media;
+          caption?: string | null;
+          id?: string | null;
+          blockName?: string | null;
+          blockType: 'datasheetPhotometry';
+        }
+        | {
+          title?: string | null;
+          /**
+           * Position relative to specification tables
+           */
+          placement?: ('auto' | 'top' | 'bottom') | null;
+          /**
+           * Lower number appears first on the page.
+           */
+          displayPriority?: number | null;
+          items?:
+          | {
+            feature: string;
+            id?: string | null;
+          }[]
+          | null;
+          id?: string | null;
+          blockName?: string | null;
+          blockType: 'datasheetFeatures';
+        }
+        | {
+          title?: string | null;
+          /**
+           * Position relative to specification tables
+           */
+          placement?: ('auto' | 'top' | 'bottom') | null;
+          /**
+           * Lower number appears first on the page.
+           */
+          displayPriority?: number | null;
+          symbols?: (string | Symbol)[] | null;
+          id?: string | null;
+          blockName?: string | null;
+          blockType: 'datasheetSymbols';
+        }
+      )[]
+      | null;
+      id?: string | null;
+    }[]
+    | null;
     /**
      * General footer note or disclaimer displayed at the end of the datasheet document.
      */
@@ -1023,13 +1023,13 @@ export interface Project {
   listImage: string | Media;
   bannerImage: string | Media;
   contentRows?:
-    | {
-        layoutType: 'full' | 'one-third-two-thirds' | 'two-thirds-one-third' | 'half-half';
-        leftImage: string | Media;
-        rightImage?: (string | null) | Media;
-        id?: string | null;
-      }[]
-    | null;
+  | {
+    layoutType: 'full' | 'one-third-two-thirds' | 'two-thirds-one-third' | 'half-half';
+    leftImage: string | Media;
+    rightImage?: (string | null) | Media;
+    id?: string | null;
+  }[]
+  | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -1105,14 +1105,14 @@ export interface Skus {
   photometricPolarDiagram?: (string | null) | Media;
   beamAngleDiagram?: (string | null) | Media;
   specifications?:
-    | {
-        [k: string]: unknown;
-      }
-    | unknown[]
-    | string
-    | number
-    | boolean
-    | null;
+  | {
+    [k: string]: unknown;
+  }
+  | unknown[]
+  | string
+  | number
+  | boolean
+  | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -1190,54 +1190,54 @@ export interface Catalog {
 export interface PayloadLockedDocument {
   id: string;
   document?:
-    | ({
-        relationTo: 'users';
-        value: string | User;
-      } | null)
-    | ({
-        relationTo: 'media';
-        value: string | Media;
-      } | null)
-    | ({
-        relationTo: 'products';
-        value: string | Product;
-      } | null)
-    | ({
-        relationTo: 'projects';
-        value: string | Project;
-      } | null)
-    | ({
-        relationTo: 'categories';
-        value: string | Category;
-      } | null)
-    | ({
-        relationTo: 'families';
-        value: string | Family;
-      } | null)
-    | ({
-        relationTo: 'news';
-        value: string | News;
-      } | null)
-    | ({
-        relationTo: 'symbols';
-        value: string | Symbol;
-      } | null)
-    | ({
-        relationTo: 'skus';
-        value: string | Skus;
-      } | null)
-    | ({
-        relationTo: 'videos';
-        value: string | Video;
-      } | null)
-    | ({
-        relationTo: 'awards';
-        value: string | Award;
-      } | null)
-    | ({
-        relationTo: 'catalogs';
-        value: string | Catalog;
-      } | null);
+  | ({
+    relationTo: 'users';
+    value: string | User;
+  } | null)
+  | ({
+    relationTo: 'media';
+    value: string | Media;
+  } | null)
+  | ({
+    relationTo: 'products';
+    value: string | Product;
+  } | null)
+  | ({
+    relationTo: 'projects';
+    value: string | Project;
+  } | null)
+  | ({
+    relationTo: 'categories';
+    value: string | Category;
+  } | null)
+  | ({
+    relationTo: 'families';
+    value: string | Family;
+  } | null)
+  | ({
+    relationTo: 'news';
+    value: string | News;
+  } | null)
+  | ({
+    relationTo: 'symbols';
+    value: string | Symbol;
+  } | null)
+  | ({
+    relationTo: 'skus';
+    value: string | Skus;
+  } | null)
+  | ({
+    relationTo: 'videos';
+    value: string | Video;
+  } | null)
+  | ({
+    relationTo: 'awards';
+    value: string | Award;
+  } | null)
+  | ({
+    relationTo: 'catalogs';
+    value: string | Catalog;
+  } | null);
   globalSlug?: string | null;
   user: {
     relationTo: 'users';
@@ -1258,14 +1258,14 @@ export interface PayloadPreference {
   };
   key?: string | null;
   value?:
-    | {
-        [k: string]: unknown;
-      }
-    | unknown[]
-    | string
-    | number
-    | boolean
-    | null;
+  | {
+    [k: string]: unknown;
+  }
+  | unknown[]
+  | string
+  | number
+  | boolean
+  | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -1359,13 +1359,13 @@ export interface ProjectsSelect<T extends boolean = true> {
   listImage?: T;
   bannerImage?: T;
   contentRows?:
-    | T
-    | {
-        layoutType?: T;
-        leftImage?: T;
-        rightImage?: T;
-        id?: T;
-      };
+  | T
+  | {
+    layoutType?: T;
+    leftImage?: T;
+    rightImage?: T;
+    id?: T;
+  };
   updatedAt?: T;
   createdAt?: T;
 }
@@ -1394,29 +1394,29 @@ export interface FamiliesSelect<T extends boolean = true> {
   products?: T;
   accessoryProducts?: T;
   accessories?:
-    | T
-    | {
-        modelNumber?: T;
-        mmCode?: T;
-        colour?: T;
-        name?: T;
-        image?: T;
-        product?: T;
-        description?: T;
-        id?: T;
-      };
+  | T
+  | {
+    modelNumber?: T;
+    mmCode?: T;
+    colour?: T;
+    name?: T;
+    image?: T;
+    product?: T;
+    description?: T;
+    id?: T;
+  };
   features?:
-    | T
-    | {
-        feature?: T;
-        id?: T;
-      };
+  | T
+  | {
+    feature?: T;
+    id?: T;
+  };
   applications?:
-    | T
-    | {
-        application?: T;
-        id?: T;
-      };
+  | T
+  | {
+    application?: T;
+    id?: T;
+  };
   symbols?: T;
   userManual?: T;
   dismantleInstructionPdf?: T;
@@ -1427,297 +1427,297 @@ export interface FamiliesSelect<T extends boolean = true> {
   photometryIes?: T;
   selectedParameters?: T;
   layout?:
+  | T
+  | {
+    editorial?:
     | T
     | {
-        editorial?:
-          | T
-          | {
-              title?: T;
-              hideTitle?: T;
-              titleColor?: T;
-              titleCustomColor?: T;
-              titleSize?: T;
-              subtitle?: T;
-              subtitleColor?: T;
-              subtitleCustomColor?: T;
-              subtitleSize?: T;
-              content?: T;
-              image?: T;
-              linkText?: T;
-              linkUrl?: T;
-              layout?: T;
-              id?: T;
-              blockName?: T;
-            };
-        highlightProducts?:
-          | T
-          | {
-              title?: T;
-              hideTitle?: T;
-              titleColor?: T;
-              titleCustomColor?: T;
-              titleSize?: T;
-              subtitle?: T;
-              subtitleColor?: T;
-              subtitleCustomColor?: T;
-              subtitleSize?: T;
-              products?: T;
-              id?: T;
-              blockName?: T;
-            };
-        inspiration?:
-          | T
-          | {
-              title?: T;
-              hideTitle?: T;
-              titleColor?: T;
-              titleCustomColor?: T;
-              titleSize?: T;
-              subtitle?: T;
-              subtitleColor?: T;
-              subtitleCustomColor?: T;
-              subtitleSize?: T;
-              projects?: T;
-              id?: T;
-              blockName?: T;
-            };
-        scrollVideo?:
-          | T
-          | {
-              title?: T;
-              hideTitle?: T;
-              titleColor?: T;
-              titleCustomColor?: T;
-              titleSize?: T;
-              subtitle?: T;
-              subtitleColor?: T;
-              subtitleCustomColor?: T;
-              subtitleSize?: T;
-              video?: T;
-              mobileVideo?: T;
-              captions?:
-                | T
-                | {
-                    title?: T;
-                    hideTitle?: T;
-                    titleColor?: T;
-                    titleCustomColor?: T;
-                    titleSize?: T;
-                    content?: T;
-                    align?: T;
-                    startPercent?: T;
-                    endPercent?: T;
-                    linkText?: T;
-                    linkUrl?: T;
-                    id?: T;
-                  };
-              id?: T;
-              blockName?: T;
-            };
-      };
-  datasheet?:
+      title?: T;
+      hideTitle?: T;
+      titleColor?: T;
+      titleCustomColor?: T;
+      titleSize?: T;
+      subtitle?: T;
+      subtitleColor?: T;
+      subtitleCustomColor?: T;
+      subtitleSize?: T;
+      content?: T;
+      image?: T;
+      linkText?: T;
+      linkUrl?: T;
+      layout?: T;
+      id?: T;
+      blockName?: T;
+    };
+    highlightProducts?:
     | T
     | {
-        enabled?: T;
+      title?: T;
+      hideTitle?: T;
+      titleColor?: T;
+      titleCustomColor?: T;
+      titleSize?: T;
+      subtitle?: T;
+      subtitleColor?: T;
+      subtitleCustomColor?: T;
+      subtitleSize?: T;
+      products?: T;
+      id?: T;
+      blockName?: T;
+    };
+    inspiration?:
+    | T
+    | {
+      title?: T;
+      hideTitle?: T;
+      titleColor?: T;
+      titleCustomColor?: T;
+      titleSize?: T;
+      subtitle?: T;
+      subtitleColor?: T;
+      subtitleCustomColor?: T;
+      subtitleSize?: T;
+      projects?: T;
+      id?: T;
+      blockName?: T;
+    };
+    scrollVideo?:
+    | T
+    | {
+      title?: T;
+      hideTitle?: T;
+      titleColor?: T;
+      titleCustomColor?: T;
+      titleSize?: T;
+      subtitle?: T;
+      subtitleColor?: T;
+      subtitleCustomColor?: T;
+      subtitleSize?: T;
+      video?: T;
+      mobileVideo?: T;
+      captions?:
+      | T
+      | {
         title?: T;
-        subtitle?: T;
-        headerImage?: T;
-        sections?:
-          | T
-          | {
-              datasheetTable?:
-                | T
-                | {
-                    tableName?: T;
-                    tableType?: T;
-                    tableFootnote?: T;
-                    tableDescription?: T;
-                    selectedParameters?: T;
-                    customRows?:
-                      | T
-                      | {
-                          parameter?: T;
-                          value?: T;
-                          id?: T;
-                        };
-                    id?: T;
-                    blockName?: T;
-                  };
-              datasheetCustomContent?:
-                | T
-                | {
-                    title?: T;
-                    placement?: T;
-                    displayPriority?: T;
-                    content?: T;
-                    content_html?: T;
-                    id?: T;
-                    blockName?: T;
-                  };
-              datasheetDrawing?:
-                | T
-                | {
-                    title?: T;
-                    placement?: T;
-                    displayPriority?: T;
-                    image?: T;
-                    caption?: T;
-                    id?: T;
-                    blockName?: T;
-                  };
-              datasheetPhotometry?:
-                | T
-                | {
-                    title?: T;
-                    placement?: T;
-                    displayPriority?: T;
-                    image?: T;
-                    caption?: T;
-                    id?: T;
-                    blockName?: T;
-                  };
-              datasheetFeatures?:
-                | T
-                | {
-                    title?: T;
-                    placement?: T;
-                    displayPriority?: T;
-                    items?:
-                      | T
-                      | {
-                          feature?: T;
-                          id?: T;
-                        };
-                    id?: T;
-                    blockName?: T;
-                  };
-              datasheetSymbols?:
-                | T
-                | {
-                    title?: T;
-                    placement?: T;
-                    displayPriority?: T;
-                    symbols?: T;
-                    id?: T;
-                    blockName?: T;
-                  };
-              datasheetText?:
-                | T
-                | {
-                    title?: T;
-                    placement?: T;
-                    displayPriority?: T;
-                    content?: T;
-                    id?: T;
-                    blockName?: T;
-                  };
-              datasheetPageBreak?:
-                | T
-                | {
-                    note?: T;
-                    id?: T;
-                    blockName?: T;
-                  };
-            };
-        pages?:
-          | T
-          | {
-              pageNumber?: T;
-              sectionOrder?: T;
-              tables?:
-                | T
-                | {
-                    tableType?: T;
-                    displayPriority?: T;
-                    tableName?: T;
-                    tableDescription?: T;
-                    selectedParameters?: T;
-                    customRows?:
-                      | T
-                      | {
-                          parameter?: T;
-                          value?: T;
-                          id?: T;
-                        };
-                    tableFootnote?: T;
-                    id?: T;
-                  };
-              pageContents?:
-                | T
-                | {
-                    datasheetCustomContent?:
-                      | T
-                      | {
-                          title?: T;
-                          placement?: T;
-                          displayPriority?: T;
-                          content?: T;
-                          content_html?: T;
-                          id?: T;
-                          blockName?: T;
-                        };
-                    datasheetText?:
-                      | T
-                      | {
-                          title?: T;
-                          placement?: T;
-                          displayPriority?: T;
-                          content?: T;
-                          id?: T;
-                          blockName?: T;
-                        };
-                    datasheetDrawing?:
-                      | T
-                      | {
-                          title?: T;
-                          placement?: T;
-                          displayPriority?: T;
-                          image?: T;
-                          caption?: T;
-                          id?: T;
-                          blockName?: T;
-                        };
-                    datasheetPhotometry?:
-                      | T
-                      | {
-                          title?: T;
-                          placement?: T;
-                          displayPriority?: T;
-                          image?: T;
-                          caption?: T;
-                          id?: T;
-                          blockName?: T;
-                        };
-                    datasheetFeatures?:
-                      | T
-                      | {
-                          title?: T;
-                          placement?: T;
-                          displayPriority?: T;
-                          items?:
-                            | T
-                            | {
-                                feature?: T;
-                                id?: T;
-                              };
-                          id?: T;
-                          blockName?: T;
-                        };
-                    datasheetSymbols?:
-                      | T
-                      | {
-                          title?: T;
-                          placement?: T;
-                          displayPriority?: T;
-                          symbols?: T;
-                          id?: T;
-                          blockName?: T;
-                        };
-                  };
-              id?: T;
-            };
-        notes?: T;
+        hideTitle?: T;
+        titleColor?: T;
+        titleCustomColor?: T;
+        titleSize?: T;
+        content?: T;
+        align?: T;
+        startPercent?: T;
+        endPercent?: T;
+        linkText?: T;
+        linkUrl?: T;
+        id?: T;
       };
+      id?: T;
+      blockName?: T;
+    };
+  };
+  datasheet?:
+  | T
+  | {
+    enabled?: T;
+    title?: T;
+    subtitle?: T;
+    headerImage?: T;
+    sections?:
+    | T
+    | {
+      datasheetTable?:
+      | T
+      | {
+        tableName?: T;
+        tableType?: T;
+        tableFootnote?: T;
+        tableDescription?: T;
+        selectedParameters?: T;
+        customRows?:
+        | T
+        | {
+          parameter?: T;
+          value?: T;
+          id?: T;
+        };
+        id?: T;
+        blockName?: T;
+      };
+      datasheetCustomContent?:
+      | T
+      | {
+        title?: T;
+        placement?: T;
+        displayPriority?: T;
+        content?: T;
+        content_html?: T;
+        id?: T;
+        blockName?: T;
+      };
+      datasheetDrawing?:
+      | T
+      | {
+        title?: T;
+        placement?: T;
+        displayPriority?: T;
+        image?: T;
+        caption?: T;
+        id?: T;
+        blockName?: T;
+      };
+      datasheetPhotometry?:
+      | T
+      | {
+        title?: T;
+        placement?: T;
+        displayPriority?: T;
+        image?: T;
+        caption?: T;
+        id?: T;
+        blockName?: T;
+      };
+      datasheetFeatures?:
+      | T
+      | {
+        title?: T;
+        placement?: T;
+        displayPriority?: T;
+        items?:
+        | T
+        | {
+          feature?: T;
+          id?: T;
+        };
+        id?: T;
+        blockName?: T;
+      };
+      datasheetSymbols?:
+      | T
+      | {
+        title?: T;
+        placement?: T;
+        displayPriority?: T;
+        symbols?: T;
+        id?: T;
+        blockName?: T;
+      };
+      datasheetText?:
+      | T
+      | {
+        title?: T;
+        placement?: T;
+        displayPriority?: T;
+        content?: T;
+        id?: T;
+        blockName?: T;
+      };
+      datasheetPageBreak?:
+      | T
+      | {
+        note?: T;
+        id?: T;
+        blockName?: T;
+      };
+    };
+    pages?:
+    | T
+    | {
+      pageNumber?: T;
+      sectionOrder?: T;
+      tables?:
+      | T
+      | {
+        tableType?: T;
+        displayPriority?: T;
+        tableName?: T;
+        tableDescription?: T;
+        selectedParameters?: T;
+        customRows?:
+        | T
+        | {
+          parameter?: T;
+          value?: T;
+          id?: T;
+        };
+        tableFootnote?: T;
+        id?: T;
+      };
+      pageContents?:
+      | T
+      | {
+        datasheetCustomContent?:
+        | T
+        | {
+          title?: T;
+          placement?: T;
+          displayPriority?: T;
+          content?: T;
+          content_html?: T;
+          id?: T;
+          blockName?: T;
+        };
+        datasheetText?:
+        | T
+        | {
+          title?: T;
+          placement?: T;
+          displayPriority?: T;
+          content?: T;
+          id?: T;
+          blockName?: T;
+        };
+        datasheetDrawing?:
+        | T
+        | {
+          title?: T;
+          placement?: T;
+          displayPriority?: T;
+          image?: T;
+          caption?: T;
+          id?: T;
+          blockName?: T;
+        };
+        datasheetPhotometry?:
+        | T
+        | {
+          title?: T;
+          placement?: T;
+          displayPriority?: T;
+          image?: T;
+          caption?: T;
+          id?: T;
+          blockName?: T;
+        };
+        datasheetFeatures?:
+        | T
+        | {
+          title?: T;
+          placement?: T;
+          displayPriority?: T;
+          items?:
+          | T
+          | {
+            feature?: T;
+            id?: T;
+          };
+          id?: T;
+          blockName?: T;
+        };
+        datasheetSymbols?:
+        | T
+        | {
+          title?: T;
+          placement?: T;
+          displayPriority?: T;
+          symbols?: T;
+          id?: T;
+          blockName?: T;
+        };
+      };
+      id?: T;
+    };
+    notes?: T;
+  };
   updatedAt?: T;
   createdAt?: T;
 }
@@ -1865,360 +1865,360 @@ export interface HomePage {
   id: string;
   international?: {
     layout?:
-      | (
-          | {
-              slides?:
-                | {
-                    title?: string | null;
-                    hideTitle?: boolean | null;
-                    titleColor?: ('default' | 'dark' | 'white' | 'blue' | 'muted' | 'custom') | null;
-                    titleCustomColor?: string | null;
-                    titleSize?: ('default' | 'sm' | 'md' | 'lg' | 'xl' | '2xl') | null;
-                    subtitle?: string | null;
-                    subtitleColor?: ('default' | 'blue' | 'dark' | 'white' | 'muted' | 'custom') | null;
-                    subtitleCustomColor?: string | null;
-                    subtitleSize?: ('default' | 'sm' | 'md' | 'lg') | null;
-                    description?: string | null;
-                    image: string | Media;
-                    hideButton?: boolean | null;
-                    ctaText?: string | null;
-                    ctaLink?: string | null;
-                    id?: string | null;
-                  }[]
-                | null;
-              id?: string | null;
-              blockName?: string | null;
-              blockType: 'hero';
-            }
-          | {
-              title?: string | null;
-              hideTitle?: boolean | null;
-              titleColor?: ('default' | 'dark' | 'white' | 'blue' | 'muted' | 'custom') | null;
-              titleCustomColor?: string | null;
-              titleSize?: ('default' | 'sm' | 'md' | 'lg' | 'xl' | '2xl') | null;
-              subtitle?: string | null;
-              subtitleColor?: ('default' | 'blue' | 'dark' | 'white' | 'muted' | 'custom') | null;
-              subtitleCustomColor?: string | null;
-              subtitleSize?: ('default' | 'sm' | 'md' | 'lg') | null;
-              categories?:
-                | {
-                    title: string;
-                    image?: (string | null) | Media;
-                    description?: string | null;
-                    linkUrl: string;
-                    linkText?: string | null;
-                    id?: string | null;
-                  }[]
-                | null;
-              id?: string | null;
-              blockName?: string | null;
-              blockType: 'categoriesGrid';
-            }
-          | {
-              title?: string | null;
-              hideTitle?: boolean | null;
-              titleColor?: ('default' | 'dark' | 'white' | 'blue' | 'muted' | 'custom') | null;
-              titleCustomColor?: string | null;
-              titleSize?: ('default' | 'sm' | 'md' | 'lg' | 'xl' | '2xl') | null;
-              subtitle?: string | null;
-              subtitleColor?: ('default' | 'blue' | 'dark' | 'white' | 'muted' | 'custom') | null;
-              subtitleCustomColor?: string | null;
-              subtitleSize?: ('default' | 'sm' | 'md' | 'lg') | null;
-              content?: string | null;
-              image?: (string | null) | Media;
-              linkText?: string | null;
-              linkUrl?: string | null;
-              layout?: ('grid' | 'split-left' | 'split-right') | null;
-              id?: string | null;
-              blockName?: string | null;
-              blockType: 'editorial';
-            }
-          | {
-              title?: string | null;
-              hideTitle?: boolean | null;
-              titleColor?: ('default' | 'dark' | 'white' | 'blue' | 'muted' | 'custom') | null;
-              titleCustomColor?: string | null;
-              titleSize?: ('default' | 'sm' | 'md' | 'lg' | 'xl' | '2xl') | null;
-              subtitle?: string | null;
-              subtitleColor?: ('default' | 'blue' | 'dark' | 'white' | 'muted' | 'custom') | null;
-              subtitleCustomColor?: string | null;
-              subtitleSize?: ('default' | 'sm' | 'md' | 'lg') | null;
-              products: (string | Product)[];
-              id?: string | null;
-              blockName?: string | null;
-              blockType: 'highlightProducts';
-            }
-          | {
-              title?: string | null;
-              hideTitle?: boolean | null;
-              titleColor?: ('default' | 'dark' | 'white' | 'blue' | 'muted' | 'custom') | null;
-              titleCustomColor?: string | null;
-              titleSize?: ('default' | 'sm' | 'md' | 'lg' | 'xl' | '2xl') | null;
-              subtitle?: string | null;
-              subtitleColor?: ('default' | 'blue' | 'dark' | 'white' | 'muted' | 'custom') | null;
-              subtitleCustomColor?: string | null;
-              subtitleSize?: ('default' | 'sm' | 'md' | 'lg') | null;
-              projects: (string | Project)[];
-              id?: string | null;
-              blockName?: string | null;
-              blockType: 'inspiration';
-            }
-          | {
-              title?: string | null;
-              hideTitle?: boolean | null;
-              titleColor?: ('default' | 'dark' | 'white' | 'blue' | 'muted' | 'custom') | null;
-              titleCustomColor?: string | null;
-              titleSize?: ('default' | 'sm' | 'md' | 'lg' | 'xl' | '2xl') | null;
-              subtitle?: string | null;
-              subtitleColor?: ('default' | 'blue' | 'dark' | 'white' | 'muted' | 'custom') | null;
-              subtitleCustomColor?: string | null;
-              subtitleSize?: ('default' | 'sm' | 'md' | 'lg') | null;
-              source?: ('latest' | 'custom') | null;
-              featuredNews?: (string | News)[] | null;
-              id?: string | null;
-              blockName?: string | null;
-              blockType: 'news';
-            }
-        )[]
-      | null;
+    | (
+      | {
+        slides?:
+        | {
+          title?: string | null;
+          hideTitle?: boolean | null;
+          titleColor?: ('default' | 'dark' | 'white' | 'blue' | 'muted' | 'custom') | null;
+          titleCustomColor?: string | null;
+          titleSize?: ('default' | 'sm' | 'md' | 'lg' | 'xl' | '2xl') | null;
+          subtitle?: string | null;
+          subtitleColor?: ('default' | 'blue' | 'dark' | 'white' | 'muted' | 'custom') | null;
+          subtitleCustomColor?: string | null;
+          subtitleSize?: ('default' | 'sm' | 'md' | 'lg') | null;
+          description?: string | null;
+          image: string | Media;
+          hideButton?: boolean | null;
+          ctaText?: string | null;
+          ctaLink?: string | null;
+          id?: string | null;
+        }[]
+        | null;
+        id?: string | null;
+        blockName?: string | null;
+        blockType: 'hero';
+      }
+      | {
+        title?: string | null;
+        hideTitle?: boolean | null;
+        titleColor?: ('default' | 'dark' | 'white' | 'blue' | 'muted' | 'custom') | null;
+        titleCustomColor?: string | null;
+        titleSize?: ('default' | 'sm' | 'md' | 'lg' | 'xl' | '2xl') | null;
+        subtitle?: string | null;
+        subtitleColor?: ('default' | 'blue' | 'dark' | 'white' | 'muted' | 'custom') | null;
+        subtitleCustomColor?: string | null;
+        subtitleSize?: ('default' | 'sm' | 'md' | 'lg') | null;
+        categories?:
+        | {
+          title: string;
+          image?: (string | null) | Media;
+          description?: string | null;
+          linkUrl: string;
+          linkText?: string | null;
+          id?: string | null;
+        }[]
+        | null;
+        id?: string | null;
+        blockName?: string | null;
+        blockType: 'categoriesGrid';
+      }
+      | {
+        title?: string | null;
+        hideTitle?: boolean | null;
+        titleColor?: ('default' | 'dark' | 'white' | 'blue' | 'muted' | 'custom') | null;
+        titleCustomColor?: string | null;
+        titleSize?: ('default' | 'sm' | 'md' | 'lg' | 'xl' | '2xl') | null;
+        subtitle?: string | null;
+        subtitleColor?: ('default' | 'blue' | 'dark' | 'white' | 'muted' | 'custom') | null;
+        subtitleCustomColor?: string | null;
+        subtitleSize?: ('default' | 'sm' | 'md' | 'lg') | null;
+        content?: string | null;
+        image?: (string | null) | Media;
+        linkText?: string | null;
+        linkUrl?: string | null;
+        layout?: ('grid' | 'split-left' | 'split-right') | null;
+        id?: string | null;
+        blockName?: string | null;
+        blockType: 'editorial';
+      }
+      | {
+        title?: string | null;
+        hideTitle?: boolean | null;
+        titleColor?: ('default' | 'dark' | 'white' | 'blue' | 'muted' | 'custom') | null;
+        titleCustomColor?: string | null;
+        titleSize?: ('default' | 'sm' | 'md' | 'lg' | 'xl' | '2xl') | null;
+        subtitle?: string | null;
+        subtitleColor?: ('default' | 'blue' | 'dark' | 'white' | 'muted' | 'custom') | null;
+        subtitleCustomColor?: string | null;
+        subtitleSize?: ('default' | 'sm' | 'md' | 'lg') | null;
+        products: (string | Product)[];
+        id?: string | null;
+        blockName?: string | null;
+        blockType: 'highlightProducts';
+      }
+      | {
+        title?: string | null;
+        hideTitle?: boolean | null;
+        titleColor?: ('default' | 'dark' | 'white' | 'blue' | 'muted' | 'custom') | null;
+        titleCustomColor?: string | null;
+        titleSize?: ('default' | 'sm' | 'md' | 'lg' | 'xl' | '2xl') | null;
+        subtitle?: string | null;
+        subtitleColor?: ('default' | 'blue' | 'dark' | 'white' | 'muted' | 'custom') | null;
+        subtitleCustomColor?: string | null;
+        subtitleSize?: ('default' | 'sm' | 'md' | 'lg') | null;
+        projects: (string | Project)[];
+        id?: string | null;
+        blockName?: string | null;
+        blockType: 'inspiration';
+      }
+      | {
+        title?: string | null;
+        hideTitle?: boolean | null;
+        titleColor?: ('default' | 'dark' | 'white' | 'blue' | 'muted' | 'custom') | null;
+        titleCustomColor?: string | null;
+        titleSize?: ('default' | 'sm' | 'md' | 'lg' | 'xl' | '2xl') | null;
+        subtitle?: string | null;
+        subtitleColor?: ('default' | 'blue' | 'dark' | 'white' | 'muted' | 'custom') | null;
+        subtitleCustomColor?: string | null;
+        subtitleSize?: ('default' | 'sm' | 'md' | 'lg') | null;
+        source?: ('latest' | 'custom') | null;
+        featuredNews?: (string | News)[] | null;
+        id?: string | null;
+        blockName?: string | null;
+        blockType: 'news';
+      }
+    )[]
+    | null;
   };
   hk?: {
     layout?:
-      | (
-          | {
-              slides?:
-                | {
-                    title?: string | null;
-                    hideTitle?: boolean | null;
-                    titleColor?: ('default' | 'dark' | 'white' | 'blue' | 'muted' | 'custom') | null;
-                    titleCustomColor?: string | null;
-                    titleSize?: ('default' | 'sm' | 'md' | 'lg' | 'xl' | '2xl') | null;
-                    subtitle?: string | null;
-                    subtitleColor?: ('default' | 'blue' | 'dark' | 'white' | 'muted' | 'custom') | null;
-                    subtitleCustomColor?: string | null;
-                    subtitleSize?: ('default' | 'sm' | 'md' | 'lg') | null;
-                    description?: string | null;
-                    image: string | Media;
-                    hideButton?: boolean | null;
-                    ctaText?: string | null;
-                    ctaLink?: string | null;
-                    id?: string | null;
-                  }[]
-                | null;
-              id?: string | null;
-              blockName?: string | null;
-              blockType: 'hero';
-            }
-          | {
-              title?: string | null;
-              hideTitle?: boolean | null;
-              titleColor?: ('default' | 'dark' | 'white' | 'blue' | 'muted' | 'custom') | null;
-              titleCustomColor?: string | null;
-              titleSize?: ('default' | 'sm' | 'md' | 'lg' | 'xl' | '2xl') | null;
-              subtitle?: string | null;
-              subtitleColor?: ('default' | 'blue' | 'dark' | 'white' | 'muted' | 'custom') | null;
-              subtitleCustomColor?: string | null;
-              subtitleSize?: ('default' | 'sm' | 'md' | 'lg') | null;
-              categories?:
-                | {
-                    title: string;
-                    image?: (string | null) | Media;
-                    description?: string | null;
-                    linkUrl: string;
-                    linkText?: string | null;
-                    id?: string | null;
-                  }[]
-                | null;
-              id?: string | null;
-              blockName?: string | null;
-              blockType: 'categoriesGrid';
-            }
-          | {
-              title?: string | null;
-              hideTitle?: boolean | null;
-              titleColor?: ('default' | 'dark' | 'white' | 'blue' | 'muted' | 'custom') | null;
-              titleCustomColor?: string | null;
-              titleSize?: ('default' | 'sm' | 'md' | 'lg' | 'xl' | '2xl') | null;
-              subtitle?: string | null;
-              subtitleColor?: ('default' | 'blue' | 'dark' | 'white' | 'muted' | 'custom') | null;
-              subtitleCustomColor?: string | null;
-              subtitleSize?: ('default' | 'sm' | 'md' | 'lg') | null;
-              content?: string | null;
-              image?: (string | null) | Media;
-              linkText?: string | null;
-              linkUrl?: string | null;
-              layout?: ('grid' | 'split-left' | 'split-right') | null;
-              id?: string | null;
-              blockName?: string | null;
-              blockType: 'editorial';
-            }
-          | {
-              title?: string | null;
-              hideTitle?: boolean | null;
-              titleColor?: ('default' | 'dark' | 'white' | 'blue' | 'muted' | 'custom') | null;
-              titleCustomColor?: string | null;
-              titleSize?: ('default' | 'sm' | 'md' | 'lg' | 'xl' | '2xl') | null;
-              subtitle?: string | null;
-              subtitleColor?: ('default' | 'blue' | 'dark' | 'white' | 'muted' | 'custom') | null;
-              subtitleCustomColor?: string | null;
-              subtitleSize?: ('default' | 'sm' | 'md' | 'lg') | null;
-              products: (string | Product)[];
-              id?: string | null;
-              blockName?: string | null;
-              blockType: 'highlightProducts';
-            }
-          | {
-              title?: string | null;
-              hideTitle?: boolean | null;
-              titleColor?: ('default' | 'dark' | 'white' | 'blue' | 'muted' | 'custom') | null;
-              titleCustomColor?: string | null;
-              titleSize?: ('default' | 'sm' | 'md' | 'lg' | 'xl' | '2xl') | null;
-              subtitle?: string | null;
-              subtitleColor?: ('default' | 'blue' | 'dark' | 'white' | 'muted' | 'custom') | null;
-              subtitleCustomColor?: string | null;
-              subtitleSize?: ('default' | 'sm' | 'md' | 'lg') | null;
-              projects: (string | Project)[];
-              id?: string | null;
-              blockName?: string | null;
-              blockType: 'inspiration';
-            }
-          | {
-              title?: string | null;
-              hideTitle?: boolean | null;
-              titleColor?: ('default' | 'dark' | 'white' | 'blue' | 'muted' | 'custom') | null;
-              titleCustomColor?: string | null;
-              titleSize?: ('default' | 'sm' | 'md' | 'lg' | 'xl' | '2xl') | null;
-              subtitle?: string | null;
-              subtitleColor?: ('default' | 'blue' | 'dark' | 'white' | 'muted' | 'custom') | null;
-              subtitleCustomColor?: string | null;
-              subtitleSize?: ('default' | 'sm' | 'md' | 'lg') | null;
-              source?: ('latest' | 'custom') | null;
-              featuredNews?: (string | News)[] | null;
-              id?: string | null;
-              blockName?: string | null;
-              blockType: 'news';
-            }
-        )[]
-      | null;
+    | (
+      | {
+        slides?:
+        | {
+          title?: string | null;
+          hideTitle?: boolean | null;
+          titleColor?: ('default' | 'dark' | 'white' | 'blue' | 'muted' | 'custom') | null;
+          titleCustomColor?: string | null;
+          titleSize?: ('default' | 'sm' | 'md' | 'lg' | 'xl' | '2xl') | null;
+          subtitle?: string | null;
+          subtitleColor?: ('default' | 'blue' | 'dark' | 'white' | 'muted' | 'custom') | null;
+          subtitleCustomColor?: string | null;
+          subtitleSize?: ('default' | 'sm' | 'md' | 'lg') | null;
+          description?: string | null;
+          image: string | Media;
+          hideButton?: boolean | null;
+          ctaText?: string | null;
+          ctaLink?: string | null;
+          id?: string | null;
+        }[]
+        | null;
+        id?: string | null;
+        blockName?: string | null;
+        blockType: 'hero';
+      }
+      | {
+        title?: string | null;
+        hideTitle?: boolean | null;
+        titleColor?: ('default' | 'dark' | 'white' | 'blue' | 'muted' | 'custom') | null;
+        titleCustomColor?: string | null;
+        titleSize?: ('default' | 'sm' | 'md' | 'lg' | 'xl' | '2xl') | null;
+        subtitle?: string | null;
+        subtitleColor?: ('default' | 'blue' | 'dark' | 'white' | 'muted' | 'custom') | null;
+        subtitleCustomColor?: string | null;
+        subtitleSize?: ('default' | 'sm' | 'md' | 'lg') | null;
+        categories?:
+        | {
+          title: string;
+          image?: (string | null) | Media;
+          description?: string | null;
+          linkUrl: string;
+          linkText?: string | null;
+          id?: string | null;
+        }[]
+        | null;
+        id?: string | null;
+        blockName?: string | null;
+        blockType: 'categoriesGrid';
+      }
+      | {
+        title?: string | null;
+        hideTitle?: boolean | null;
+        titleColor?: ('default' | 'dark' | 'white' | 'blue' | 'muted' | 'custom') | null;
+        titleCustomColor?: string | null;
+        titleSize?: ('default' | 'sm' | 'md' | 'lg' | 'xl' | '2xl') | null;
+        subtitle?: string | null;
+        subtitleColor?: ('default' | 'blue' | 'dark' | 'white' | 'muted' | 'custom') | null;
+        subtitleCustomColor?: string | null;
+        subtitleSize?: ('default' | 'sm' | 'md' | 'lg') | null;
+        content?: string | null;
+        image?: (string | null) | Media;
+        linkText?: string | null;
+        linkUrl?: string | null;
+        layout?: ('grid' | 'split-left' | 'split-right') | null;
+        id?: string | null;
+        blockName?: string | null;
+        blockType: 'editorial';
+      }
+      | {
+        title?: string | null;
+        hideTitle?: boolean | null;
+        titleColor?: ('default' | 'dark' | 'white' | 'blue' | 'muted' | 'custom') | null;
+        titleCustomColor?: string | null;
+        titleSize?: ('default' | 'sm' | 'md' | 'lg' | 'xl' | '2xl') | null;
+        subtitle?: string | null;
+        subtitleColor?: ('default' | 'blue' | 'dark' | 'white' | 'muted' | 'custom') | null;
+        subtitleCustomColor?: string | null;
+        subtitleSize?: ('default' | 'sm' | 'md' | 'lg') | null;
+        products: (string | Product)[];
+        id?: string | null;
+        blockName?: string | null;
+        blockType: 'highlightProducts';
+      }
+      | {
+        title?: string | null;
+        hideTitle?: boolean | null;
+        titleColor?: ('default' | 'dark' | 'white' | 'blue' | 'muted' | 'custom') | null;
+        titleCustomColor?: string | null;
+        titleSize?: ('default' | 'sm' | 'md' | 'lg' | 'xl' | '2xl') | null;
+        subtitle?: string | null;
+        subtitleColor?: ('default' | 'blue' | 'dark' | 'white' | 'muted' | 'custom') | null;
+        subtitleCustomColor?: string | null;
+        subtitleSize?: ('default' | 'sm' | 'md' | 'lg') | null;
+        projects: (string | Project)[];
+        id?: string | null;
+        blockName?: string | null;
+        blockType: 'inspiration';
+      }
+      | {
+        title?: string | null;
+        hideTitle?: boolean | null;
+        titleColor?: ('default' | 'dark' | 'white' | 'blue' | 'muted' | 'custom') | null;
+        titleCustomColor?: string | null;
+        titleSize?: ('default' | 'sm' | 'md' | 'lg' | 'xl' | '2xl') | null;
+        subtitle?: string | null;
+        subtitleColor?: ('default' | 'blue' | 'dark' | 'white' | 'muted' | 'custom') | null;
+        subtitleCustomColor?: string | null;
+        subtitleSize?: ('default' | 'sm' | 'md' | 'lg') | null;
+        source?: ('latest' | 'custom') | null;
+        featuredNews?: (string | News)[] | null;
+        id?: string | null;
+        blockName?: string | null;
+        blockType: 'news';
+      }
+    )[]
+    | null;
   };
   uk?: {
     layout?:
-      | (
-          | {
-              slides?:
-                | {
-                    title?: string | null;
-                    hideTitle?: boolean | null;
-                    titleColor?: ('default' | 'dark' | 'white' | 'blue' | 'muted' | 'custom') | null;
-                    titleCustomColor?: string | null;
-                    titleSize?: ('default' | 'sm' | 'md' | 'lg' | 'xl' | '2xl') | null;
-                    subtitle?: string | null;
-                    subtitleColor?: ('default' | 'blue' | 'dark' | 'white' | 'muted' | 'custom') | null;
-                    subtitleCustomColor?: string | null;
-                    subtitleSize?: ('default' | 'sm' | 'md' | 'lg') | null;
-                    description?: string | null;
-                    image: string | Media;
-                    hideButton?: boolean | null;
-                    ctaText?: string | null;
-                    ctaLink?: string | null;
-                    id?: string | null;
-                  }[]
-                | null;
-              id?: string | null;
-              blockName?: string | null;
-              blockType: 'hero';
-            }
-          | {
-              title?: string | null;
-              hideTitle?: boolean | null;
-              titleColor?: ('default' | 'dark' | 'white' | 'blue' | 'muted' | 'custom') | null;
-              titleCustomColor?: string | null;
-              titleSize?: ('default' | 'sm' | 'md' | 'lg' | 'xl' | '2xl') | null;
-              subtitle?: string | null;
-              subtitleColor?: ('default' | 'blue' | 'dark' | 'white' | 'muted' | 'custom') | null;
-              subtitleCustomColor?: string | null;
-              subtitleSize?: ('default' | 'sm' | 'md' | 'lg') | null;
-              categories?:
-                | {
-                    title: string;
-                    image?: (string | null) | Media;
-                    description?: string | null;
-                    linkUrl: string;
-                    linkText?: string | null;
-                    id?: string | null;
-                  }[]
-                | null;
-              id?: string | null;
-              blockName?: string | null;
-              blockType: 'categoriesGrid';
-            }
-          | {
-              title?: string | null;
-              hideTitle?: boolean | null;
-              titleColor?: ('default' | 'dark' | 'white' | 'blue' | 'muted' | 'custom') | null;
-              titleCustomColor?: string | null;
-              titleSize?: ('default' | 'sm' | 'md' | 'lg' | 'xl' | '2xl') | null;
-              subtitle?: string | null;
-              subtitleColor?: ('default' | 'blue' | 'dark' | 'white' | 'muted' | 'custom') | null;
-              subtitleCustomColor?: string | null;
-              subtitleSize?: ('default' | 'sm' | 'md' | 'lg') | null;
-              content?: string | null;
-              image?: (string | null) | Media;
-              linkText?: string | null;
-              linkUrl?: string | null;
-              layout?: ('grid' | 'split-left' | 'split-right') | null;
-              id?: string | null;
-              blockName?: string | null;
-              blockType: 'editorial';
-            }
-          | {
-              title?: string | null;
-              hideTitle?: boolean | null;
-              titleColor?: ('default' | 'dark' | 'white' | 'blue' | 'muted' | 'custom') | null;
-              titleCustomColor?: string | null;
-              titleSize?: ('default' | 'sm' | 'md' | 'lg' | 'xl' | '2xl') | null;
-              subtitle?: string | null;
-              subtitleColor?: ('default' | 'blue' | 'dark' | 'white' | 'muted' | 'custom') | null;
-              subtitleCustomColor?: string | null;
-              subtitleSize?: ('default' | 'sm' | 'md' | 'lg') | null;
-              products: (string | Product)[];
-              id?: string | null;
-              blockName?: string | null;
-              blockType: 'highlightProducts';
-            }
-          | {
-              title?: string | null;
-              hideTitle?: boolean | null;
-              titleColor?: ('default' | 'dark' | 'white' | 'blue' | 'muted' | 'custom') | null;
-              titleCustomColor?: string | null;
-              titleSize?: ('default' | 'sm' | 'md' | 'lg' | 'xl' | '2xl') | null;
-              subtitle?: string | null;
-              subtitleColor?: ('default' | 'blue' | 'dark' | 'white' | 'muted' | 'custom') | null;
-              subtitleCustomColor?: string | null;
-              subtitleSize?: ('default' | 'sm' | 'md' | 'lg') | null;
-              projects: (string | Project)[];
-              id?: string | null;
-              blockName?: string | null;
-              blockType: 'inspiration';
-            }
-          | {
-              title?: string | null;
-              hideTitle?: boolean | null;
-              titleColor?: ('default' | 'dark' | 'white' | 'blue' | 'muted' | 'custom') | null;
-              titleCustomColor?: string | null;
-              titleSize?: ('default' | 'sm' | 'md' | 'lg' | 'xl' | '2xl') | null;
-              subtitle?: string | null;
-              subtitleColor?: ('default' | 'blue' | 'dark' | 'white' | 'muted' | 'custom') | null;
-              subtitleCustomColor?: string | null;
-              subtitleSize?: ('default' | 'sm' | 'md' | 'lg') | null;
-              source?: ('latest' | 'custom') | null;
-              featuredNews?: (string | News)[] | null;
-              id?: string | null;
-              blockName?: string | null;
-              blockType: 'news';
-            }
-        )[]
-      | null;
+    | (
+      | {
+        slides?:
+        | {
+          title?: string | null;
+          hideTitle?: boolean | null;
+          titleColor?: ('default' | 'dark' | 'white' | 'blue' | 'muted' | 'custom') | null;
+          titleCustomColor?: string | null;
+          titleSize?: ('default' | 'sm' | 'md' | 'lg' | 'xl' | '2xl') | null;
+          subtitle?: string | null;
+          subtitleColor?: ('default' | 'blue' | 'dark' | 'white' | 'muted' | 'custom') | null;
+          subtitleCustomColor?: string | null;
+          subtitleSize?: ('default' | 'sm' | 'md' | 'lg') | null;
+          description?: string | null;
+          image: string | Media;
+          hideButton?: boolean | null;
+          ctaText?: string | null;
+          ctaLink?: string | null;
+          id?: string | null;
+        }[]
+        | null;
+        id?: string | null;
+        blockName?: string | null;
+        blockType: 'hero';
+      }
+      | {
+        title?: string | null;
+        hideTitle?: boolean | null;
+        titleColor?: ('default' | 'dark' | 'white' | 'blue' | 'muted' | 'custom') | null;
+        titleCustomColor?: string | null;
+        titleSize?: ('default' | 'sm' | 'md' | 'lg' | 'xl' | '2xl') | null;
+        subtitle?: string | null;
+        subtitleColor?: ('default' | 'blue' | 'dark' | 'white' | 'muted' | 'custom') | null;
+        subtitleCustomColor?: string | null;
+        subtitleSize?: ('default' | 'sm' | 'md' | 'lg') | null;
+        categories?:
+        | {
+          title: string;
+          image?: (string | null) | Media;
+          description?: string | null;
+          linkUrl: string;
+          linkText?: string | null;
+          id?: string | null;
+        }[]
+        | null;
+        id?: string | null;
+        blockName?: string | null;
+        blockType: 'categoriesGrid';
+      }
+      | {
+        title?: string | null;
+        hideTitle?: boolean | null;
+        titleColor?: ('default' | 'dark' | 'white' | 'blue' | 'muted' | 'custom') | null;
+        titleCustomColor?: string | null;
+        titleSize?: ('default' | 'sm' | 'md' | 'lg' | 'xl' | '2xl') | null;
+        subtitle?: string | null;
+        subtitleColor?: ('default' | 'blue' | 'dark' | 'white' | 'muted' | 'custom') | null;
+        subtitleCustomColor?: string | null;
+        subtitleSize?: ('default' | 'sm' | 'md' | 'lg') | null;
+        content?: string | null;
+        image?: (string | null) | Media;
+        linkText?: string | null;
+        linkUrl?: string | null;
+        layout?: ('grid' | 'split-left' | 'split-right') | null;
+        id?: string | null;
+        blockName?: string | null;
+        blockType: 'editorial';
+      }
+      | {
+        title?: string | null;
+        hideTitle?: boolean | null;
+        titleColor?: ('default' | 'dark' | 'white' | 'blue' | 'muted' | 'custom') | null;
+        titleCustomColor?: string | null;
+        titleSize?: ('default' | 'sm' | 'md' | 'lg' | 'xl' | '2xl') | null;
+        subtitle?: string | null;
+        subtitleColor?: ('default' | 'blue' | 'dark' | 'white' | 'muted' | 'custom') | null;
+        subtitleCustomColor?: string | null;
+        subtitleSize?: ('default' | 'sm' | 'md' | 'lg') | null;
+        products: (string | Product)[];
+        id?: string | null;
+        blockName?: string | null;
+        blockType: 'highlightProducts';
+      }
+      | {
+        title?: string | null;
+        hideTitle?: boolean | null;
+        titleColor?: ('default' | 'dark' | 'white' | 'blue' | 'muted' | 'custom') | null;
+        titleCustomColor?: string | null;
+        titleSize?: ('default' | 'sm' | 'md' | 'lg' | 'xl' | '2xl') | null;
+        subtitle?: string | null;
+        subtitleColor?: ('default' | 'blue' | 'dark' | 'white' | 'muted' | 'custom') | null;
+        subtitleCustomColor?: string | null;
+        subtitleSize?: ('default' | 'sm' | 'md' | 'lg') | null;
+        projects: (string | Project)[];
+        id?: string | null;
+        blockName?: string | null;
+        blockType: 'inspiration';
+      }
+      | {
+        title?: string | null;
+        hideTitle?: boolean | null;
+        titleColor?: ('default' | 'dark' | 'white' | 'blue' | 'muted' | 'custom') | null;
+        titleCustomColor?: string | null;
+        titleSize?: ('default' | 'sm' | 'md' | 'lg' | 'xl' | '2xl') | null;
+        subtitle?: string | null;
+        subtitleColor?: ('default' | 'blue' | 'dark' | 'white' | 'muted' | 'custom') | null;
+        subtitleCustomColor?: string | null;
+        subtitleSize?: ('default' | 'sm' | 'md' | 'lg') | null;
+        source?: ('latest' | 'custom') | null;
+        featuredNews?: (string | News)[] | null;
+        id?: string | null;
+        blockName?: string | null;
+        blockType: 'news';
+      }
+    )[]
+    | null;
   };
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -2229,386 +2229,386 @@ export interface HomePage {
  */
 export interface HomePageSelect<T extends boolean = true> {
   international?:
+  | T
+  | {
+    layout?:
     | T
     | {
-        layout?:
-          | T
-          | {
-              hero?:
-                | T
-                | {
-                    slides?:
-                      | T
-                      | {
-                          title?: T;
-                          hideTitle?: T;
-                          titleColor?: T;
-                          titleCustomColor?: T;
-                          titleSize?: T;
-                          subtitle?: T;
-                          subtitleColor?: T;
-                          subtitleCustomColor?: T;
-                          subtitleSize?: T;
-                          description?: T;
-                          image?: T;
-                          hideButton?: T;
-                          ctaText?: T;
-                          ctaLink?: T;
-                          id?: T;
-                        };
-                    id?: T;
-                    blockName?: T;
-                  };
-              categoriesGrid?:
-                | T
-                | {
-                    title?: T;
-                    hideTitle?: T;
-                    titleColor?: T;
-                    titleCustomColor?: T;
-                    titleSize?: T;
-                    subtitle?: T;
-                    subtitleColor?: T;
-                    subtitleCustomColor?: T;
-                    subtitleSize?: T;
-                    categories?:
-                      | T
-                      | {
-                          title?: T;
-                          image?: T;
-                          description?: T;
-                          linkUrl?: T;
-                          linkText?: T;
-                          id?: T;
-                        };
-                    id?: T;
-                    blockName?: T;
-                  };
-              editorial?:
-                | T
-                | {
-                    title?: T;
-                    hideTitle?: T;
-                    titleColor?: T;
-                    titleCustomColor?: T;
-                    titleSize?: T;
-                    subtitle?: T;
-                    subtitleColor?: T;
-                    subtitleCustomColor?: T;
-                    subtitleSize?: T;
-                    content?: T;
-                    image?: T;
-                    linkText?: T;
-                    linkUrl?: T;
-                    layout?: T;
-                    id?: T;
-                    blockName?: T;
-                  };
-              highlightProducts?:
-                | T
-                | {
-                    title?: T;
-                    hideTitle?: T;
-                    titleColor?: T;
-                    titleCustomColor?: T;
-                    titleSize?: T;
-                    subtitle?: T;
-                    subtitleColor?: T;
-                    subtitleCustomColor?: T;
-                    subtitleSize?: T;
-                    products?: T;
-                    id?: T;
-                    blockName?: T;
-                  };
-              inspiration?:
-                | T
-                | {
-                    title?: T;
-                    hideTitle?: T;
-                    titleColor?: T;
-                    titleCustomColor?: T;
-                    titleSize?: T;
-                    subtitle?: T;
-                    subtitleColor?: T;
-                    subtitleCustomColor?: T;
-                    subtitleSize?: T;
-                    projects?: T;
-                    id?: T;
-                    blockName?: T;
-                  };
-              news?:
-                | T
-                | {
-                    title?: T;
-                    hideTitle?: T;
-                    titleColor?: T;
-                    titleCustomColor?: T;
-                    titleSize?: T;
-                    subtitle?: T;
-                    subtitleColor?: T;
-                    subtitleCustomColor?: T;
-                    subtitleSize?: T;
-                    source?: T;
-                    featuredNews?: T;
-                    id?: T;
-                    blockName?: T;
-                  };
-            };
+      hero?:
+      | T
+      | {
+        slides?:
+        | T
+        | {
+          title?: T;
+          hideTitle?: T;
+          titleColor?: T;
+          titleCustomColor?: T;
+          titleSize?: T;
+          subtitle?: T;
+          subtitleColor?: T;
+          subtitleCustomColor?: T;
+          subtitleSize?: T;
+          description?: T;
+          image?: T;
+          hideButton?: T;
+          ctaText?: T;
+          ctaLink?: T;
+          id?: T;
+        };
+        id?: T;
+        blockName?: T;
       };
+      categoriesGrid?:
+      | T
+      | {
+        title?: T;
+        hideTitle?: T;
+        titleColor?: T;
+        titleCustomColor?: T;
+        titleSize?: T;
+        subtitle?: T;
+        subtitleColor?: T;
+        subtitleCustomColor?: T;
+        subtitleSize?: T;
+        categories?:
+        | T
+        | {
+          title?: T;
+          image?: T;
+          description?: T;
+          linkUrl?: T;
+          linkText?: T;
+          id?: T;
+        };
+        id?: T;
+        blockName?: T;
+      };
+      editorial?:
+      | T
+      | {
+        title?: T;
+        hideTitle?: T;
+        titleColor?: T;
+        titleCustomColor?: T;
+        titleSize?: T;
+        subtitle?: T;
+        subtitleColor?: T;
+        subtitleCustomColor?: T;
+        subtitleSize?: T;
+        content?: T;
+        image?: T;
+        linkText?: T;
+        linkUrl?: T;
+        layout?: T;
+        id?: T;
+        blockName?: T;
+      };
+      highlightProducts?:
+      | T
+      | {
+        title?: T;
+        hideTitle?: T;
+        titleColor?: T;
+        titleCustomColor?: T;
+        titleSize?: T;
+        subtitle?: T;
+        subtitleColor?: T;
+        subtitleCustomColor?: T;
+        subtitleSize?: T;
+        products?: T;
+        id?: T;
+        blockName?: T;
+      };
+      inspiration?:
+      | T
+      | {
+        title?: T;
+        hideTitle?: T;
+        titleColor?: T;
+        titleCustomColor?: T;
+        titleSize?: T;
+        subtitle?: T;
+        subtitleColor?: T;
+        subtitleCustomColor?: T;
+        subtitleSize?: T;
+        projects?: T;
+        id?: T;
+        blockName?: T;
+      };
+      news?:
+      | T
+      | {
+        title?: T;
+        hideTitle?: T;
+        titleColor?: T;
+        titleCustomColor?: T;
+        titleSize?: T;
+        subtitle?: T;
+        subtitleColor?: T;
+        subtitleCustomColor?: T;
+        subtitleSize?: T;
+        source?: T;
+        featuredNews?: T;
+        id?: T;
+        blockName?: T;
+      };
+    };
+  };
   hk?:
+  | T
+  | {
+    layout?:
     | T
     | {
-        layout?:
-          | T
-          | {
-              hero?:
-                | T
-                | {
-                    slides?:
-                      | T
-                      | {
-                          title?: T;
-                          hideTitle?: T;
-                          titleColor?: T;
-                          titleCustomColor?: T;
-                          titleSize?: T;
-                          subtitle?: T;
-                          subtitleColor?: T;
-                          subtitleCustomColor?: T;
-                          subtitleSize?: T;
-                          description?: T;
-                          image?: T;
-                          hideButton?: T;
-                          ctaText?: T;
-                          ctaLink?: T;
-                          id?: T;
-                        };
-                    id?: T;
-                    blockName?: T;
-                  };
-              categoriesGrid?:
-                | T
-                | {
-                    title?: T;
-                    hideTitle?: T;
-                    titleColor?: T;
-                    titleCustomColor?: T;
-                    titleSize?: T;
-                    subtitle?: T;
-                    subtitleColor?: T;
-                    subtitleCustomColor?: T;
-                    subtitleSize?: T;
-                    categories?:
-                      | T
-                      | {
-                          title?: T;
-                          image?: T;
-                          description?: T;
-                          linkUrl?: T;
-                          linkText?: T;
-                          id?: T;
-                        };
-                    id?: T;
-                    blockName?: T;
-                  };
-              editorial?:
-                | T
-                | {
-                    title?: T;
-                    hideTitle?: T;
-                    titleColor?: T;
-                    titleCustomColor?: T;
-                    titleSize?: T;
-                    subtitle?: T;
-                    subtitleColor?: T;
-                    subtitleCustomColor?: T;
-                    subtitleSize?: T;
-                    content?: T;
-                    image?: T;
-                    linkText?: T;
-                    linkUrl?: T;
-                    layout?: T;
-                    id?: T;
-                    blockName?: T;
-                  };
-              highlightProducts?:
-                | T
-                | {
-                    title?: T;
-                    hideTitle?: T;
-                    titleColor?: T;
-                    titleCustomColor?: T;
-                    titleSize?: T;
-                    subtitle?: T;
-                    subtitleColor?: T;
-                    subtitleCustomColor?: T;
-                    subtitleSize?: T;
-                    products?: T;
-                    id?: T;
-                    blockName?: T;
-                  };
-              inspiration?:
-                | T
-                | {
-                    title?: T;
-                    hideTitle?: T;
-                    titleColor?: T;
-                    titleCustomColor?: T;
-                    titleSize?: T;
-                    subtitle?: T;
-                    subtitleColor?: T;
-                    subtitleCustomColor?: T;
-                    subtitleSize?: T;
-                    projects?: T;
-                    id?: T;
-                    blockName?: T;
-                  };
-              news?:
-                | T
-                | {
-                    title?: T;
-                    hideTitle?: T;
-                    titleColor?: T;
-                    titleCustomColor?: T;
-                    titleSize?: T;
-                    subtitle?: T;
-                    subtitleColor?: T;
-                    subtitleCustomColor?: T;
-                    subtitleSize?: T;
-                    source?: T;
-                    featuredNews?: T;
-                    id?: T;
-                    blockName?: T;
-                  };
-            };
+      hero?:
+      | T
+      | {
+        slides?:
+        | T
+        | {
+          title?: T;
+          hideTitle?: T;
+          titleColor?: T;
+          titleCustomColor?: T;
+          titleSize?: T;
+          subtitle?: T;
+          subtitleColor?: T;
+          subtitleCustomColor?: T;
+          subtitleSize?: T;
+          description?: T;
+          image?: T;
+          hideButton?: T;
+          ctaText?: T;
+          ctaLink?: T;
+          id?: T;
+        };
+        id?: T;
+        blockName?: T;
       };
+      categoriesGrid?:
+      | T
+      | {
+        title?: T;
+        hideTitle?: T;
+        titleColor?: T;
+        titleCustomColor?: T;
+        titleSize?: T;
+        subtitle?: T;
+        subtitleColor?: T;
+        subtitleCustomColor?: T;
+        subtitleSize?: T;
+        categories?:
+        | T
+        | {
+          title?: T;
+          image?: T;
+          description?: T;
+          linkUrl?: T;
+          linkText?: T;
+          id?: T;
+        };
+        id?: T;
+        blockName?: T;
+      };
+      editorial?:
+      | T
+      | {
+        title?: T;
+        hideTitle?: T;
+        titleColor?: T;
+        titleCustomColor?: T;
+        titleSize?: T;
+        subtitle?: T;
+        subtitleColor?: T;
+        subtitleCustomColor?: T;
+        subtitleSize?: T;
+        content?: T;
+        image?: T;
+        linkText?: T;
+        linkUrl?: T;
+        layout?: T;
+        id?: T;
+        blockName?: T;
+      };
+      highlightProducts?:
+      | T
+      | {
+        title?: T;
+        hideTitle?: T;
+        titleColor?: T;
+        titleCustomColor?: T;
+        titleSize?: T;
+        subtitle?: T;
+        subtitleColor?: T;
+        subtitleCustomColor?: T;
+        subtitleSize?: T;
+        products?: T;
+        id?: T;
+        blockName?: T;
+      };
+      inspiration?:
+      | T
+      | {
+        title?: T;
+        hideTitle?: T;
+        titleColor?: T;
+        titleCustomColor?: T;
+        titleSize?: T;
+        subtitle?: T;
+        subtitleColor?: T;
+        subtitleCustomColor?: T;
+        subtitleSize?: T;
+        projects?: T;
+        id?: T;
+        blockName?: T;
+      };
+      news?:
+      | T
+      | {
+        title?: T;
+        hideTitle?: T;
+        titleColor?: T;
+        titleCustomColor?: T;
+        titleSize?: T;
+        subtitle?: T;
+        subtitleColor?: T;
+        subtitleCustomColor?: T;
+        subtitleSize?: T;
+        source?: T;
+        featuredNews?: T;
+        id?: T;
+        blockName?: T;
+      };
+    };
+  };
   uk?:
+  | T
+  | {
+    layout?:
     | T
     | {
-        layout?:
-          | T
-          | {
-              hero?:
-                | T
-                | {
-                    slides?:
-                      | T
-                      | {
-                          title?: T;
-                          hideTitle?: T;
-                          titleColor?: T;
-                          titleCustomColor?: T;
-                          titleSize?: T;
-                          subtitle?: T;
-                          subtitleColor?: T;
-                          subtitleCustomColor?: T;
-                          subtitleSize?: T;
-                          description?: T;
-                          image?: T;
-                          hideButton?: T;
-                          ctaText?: T;
-                          ctaLink?: T;
-                          id?: T;
-                        };
-                    id?: T;
-                    blockName?: T;
-                  };
-              categoriesGrid?:
-                | T
-                | {
-                    title?: T;
-                    hideTitle?: T;
-                    titleColor?: T;
-                    titleCustomColor?: T;
-                    titleSize?: T;
-                    subtitle?: T;
-                    subtitleColor?: T;
-                    subtitleCustomColor?: T;
-                    subtitleSize?: T;
-                    categories?:
-                      | T
-                      | {
-                          title?: T;
-                          image?: T;
-                          description?: T;
-                          linkUrl?: T;
-                          linkText?: T;
-                          id?: T;
-                        };
-                    id?: T;
-                    blockName?: T;
-                  };
-              editorial?:
-                | T
-                | {
-                    title?: T;
-                    hideTitle?: T;
-                    titleColor?: T;
-                    titleCustomColor?: T;
-                    titleSize?: T;
-                    subtitle?: T;
-                    subtitleColor?: T;
-                    subtitleCustomColor?: T;
-                    subtitleSize?: T;
-                    content?: T;
-                    image?: T;
-                    linkText?: T;
-                    linkUrl?: T;
-                    layout?: T;
-                    id?: T;
-                    blockName?: T;
-                  };
-              highlightProducts?:
-                | T
-                | {
-                    title?: T;
-                    hideTitle?: T;
-                    titleColor?: T;
-                    titleCustomColor?: T;
-                    titleSize?: T;
-                    subtitle?: T;
-                    subtitleColor?: T;
-                    subtitleCustomColor?: T;
-                    subtitleSize?: T;
-                    products?: T;
-                    id?: T;
-                    blockName?: T;
-                  };
-              inspiration?:
-                | T
-                | {
-                    title?: T;
-                    hideTitle?: T;
-                    titleColor?: T;
-                    titleCustomColor?: T;
-                    titleSize?: T;
-                    subtitle?: T;
-                    subtitleColor?: T;
-                    subtitleCustomColor?: T;
-                    subtitleSize?: T;
-                    projects?: T;
-                    id?: T;
-                    blockName?: T;
-                  };
-              news?:
-                | T
-                | {
-                    title?: T;
-                    hideTitle?: T;
-                    titleColor?: T;
-                    titleCustomColor?: T;
-                    titleSize?: T;
-                    subtitle?: T;
-                    subtitleColor?: T;
-                    subtitleCustomColor?: T;
-                    subtitleSize?: T;
-                    source?: T;
-                    featuredNews?: T;
-                    id?: T;
-                    blockName?: T;
-                  };
-            };
+      hero?:
+      | T
+      | {
+        slides?:
+        | T
+        | {
+          title?: T;
+          hideTitle?: T;
+          titleColor?: T;
+          titleCustomColor?: T;
+          titleSize?: T;
+          subtitle?: T;
+          subtitleColor?: T;
+          subtitleCustomColor?: T;
+          subtitleSize?: T;
+          description?: T;
+          image?: T;
+          hideButton?: T;
+          ctaText?: T;
+          ctaLink?: T;
+          id?: T;
+        };
+        id?: T;
+        blockName?: T;
       };
+      categoriesGrid?:
+      | T
+      | {
+        title?: T;
+        hideTitle?: T;
+        titleColor?: T;
+        titleCustomColor?: T;
+        titleSize?: T;
+        subtitle?: T;
+        subtitleColor?: T;
+        subtitleCustomColor?: T;
+        subtitleSize?: T;
+        categories?:
+        | T
+        | {
+          title?: T;
+          image?: T;
+          description?: T;
+          linkUrl?: T;
+          linkText?: T;
+          id?: T;
+        };
+        id?: T;
+        blockName?: T;
+      };
+      editorial?:
+      | T
+      | {
+        title?: T;
+        hideTitle?: T;
+        titleColor?: T;
+        titleCustomColor?: T;
+        titleSize?: T;
+        subtitle?: T;
+        subtitleColor?: T;
+        subtitleCustomColor?: T;
+        subtitleSize?: T;
+        content?: T;
+        image?: T;
+        linkText?: T;
+        linkUrl?: T;
+        layout?: T;
+        id?: T;
+        blockName?: T;
+      };
+      highlightProducts?:
+      | T
+      | {
+        title?: T;
+        hideTitle?: T;
+        titleColor?: T;
+        titleCustomColor?: T;
+        titleSize?: T;
+        subtitle?: T;
+        subtitleColor?: T;
+        subtitleCustomColor?: T;
+        subtitleSize?: T;
+        products?: T;
+        id?: T;
+        blockName?: T;
+      };
+      inspiration?:
+      | T
+      | {
+        title?: T;
+        hideTitle?: T;
+        titleColor?: T;
+        titleCustomColor?: T;
+        titleSize?: T;
+        subtitle?: T;
+        subtitleColor?: T;
+        subtitleCustomColor?: T;
+        subtitleSize?: T;
+        projects?: T;
+        id?: T;
+        blockName?: T;
+      };
+      news?:
+      | T
+      | {
+        title?: T;
+        hideTitle?: T;
+        titleColor?: T;
+        titleCustomColor?: T;
+        titleSize?: T;
+        subtitle?: T;
+        subtitleColor?: T;
+        subtitleCustomColor?: T;
+        subtitleSize?: T;
+        source?: T;
+        featuredNews?: T;
+        id?: T;
+        blockName?: T;
+      };
+    };
+  };
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
@@ -2623,5 +2623,5 @@ export interface Auth {
 
 
 declare module 'payload' {
-  export interface GeneratedTypes extends Config {}
+  export interface GeneratedTypes extends Config { }
 }
