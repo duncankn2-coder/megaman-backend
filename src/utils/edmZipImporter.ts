@@ -61,14 +61,10 @@ export function normalizeEdmPath(raw: string): string {
 
 export function normalizeSites(rawSites?: string[] | string | null): string[] {
   const valid = new Set(['hk', 'international', 'uk']);
-  const arr = Array.isArray(rawSites)
-    ? rawSites
-    : typeof rawSites === 'string'
-      ? rawSites
-          .split(',')
-          .map((s) => s.trim())
-          .filter(Boolean)
-      : [];
+  const arr = (Array.isArray(rawSites) ? rawSites : typeof rawSites === 'string' ? [rawSites] : [])
+    .flatMap((entry) => String(entry || '').split(','))
+    .map((s) => s.trim().toLowerCase())
+    .filter(Boolean);
   const filtered = Array.from(new Set(arr.filter((s) => valid.has(s))));
   return filtered.length > 0 ? filtered : ['hk'];
 }
