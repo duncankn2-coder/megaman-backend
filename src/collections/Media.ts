@@ -27,10 +27,10 @@ export const Media: CollectionConfig = {
   hooks: {
     beforeValidate: [
       ({ data, req }) => {
-        const MAX_PDF_SIZE = 15 * 1024 * 1024; // 15MB
+        const MAX_PDF_SIZE = 25 * 1024 * 1024; // 25MB
         const MAX_IMAGE_SIZE = 10 * 1024 * 1024; // 10MB
         const MAX_SVG_SIZE = 2 * 1024 * 1024; // 2MB
-        const MAX_DOC_SIZE = 15 * 1024 * 1024; // 15MB
+        const MAX_DOC_SIZE = 25 * 1024 * 1024; // 25MB
         const file = (req as any)?.file;
         const mimeType = file?.mimetype || data?.mimeType;
         const fileSize = file?.size || data?.filesize;
