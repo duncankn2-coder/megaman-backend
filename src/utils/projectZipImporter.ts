@@ -758,13 +758,21 @@ ${productsHtml}
       ? `<script>
     (function () {
       var buttons = document.querySelectorAll('[data-set-lang]');
+      function setLang(lang) {
+        document.body.classList.toggle('lang-zh', lang === 'zh');
+        buttons.forEach(function (b) {
+          b.classList.toggle('active', b.getAttribute('data-set-lang') === lang);
+        });
+      }
+      try {
+        var h = (window.top && window.top.location && window.top.location.hostname) || window.location.hostname || '';
+        if (h === 'hk.megaman.cc' || h.indexOf('hk.') === 0) {
+          setLang('zh');
+        }
+      } catch (e) {}
       buttons.forEach(function (btn) {
         btn.addEventListener('click', function () {
-          var lang = btn.getAttribute('data-set-lang');
-          document.body.classList.toggle('lang-zh', lang === 'zh');
-          buttons.forEach(function (b) {
-            b.classList.toggle('active', b === btn);
-          });
+          setLang(btn.getAttribute('data-set-lang') || 'en');
         });
       });
     })();
