@@ -574,6 +574,34 @@ export const Html5EmbedBlock: Block = {
       ],
     },
     {
+      name: 'assets',
+      type: 'array',
+      label: 'Attached Images / Assets (Optional)',
+      admin: {
+        initCollapsed: false,
+        description:
+          'Upload images/files directly here, then reference them in HTML5 Code by original filename (e.g. src="hero.jpg", src="img/hero.jpg", url("bg.png")), optional alias (src="photo1"), or {{photo1}} inside <script>. They are automatically resolved to their Vercel Blob URLs.',
+      },
+      fields: [
+        {
+          name: 'file',
+          type: 'upload',
+          relationTo: 'media',
+          required: true,
+          label: 'Image / Asset File',
+        },
+        {
+          name: 'alias',
+          type: 'text',
+          required: false,
+          label: 'Reference Name / Alias (Optional)',
+          admin: {
+            placeholder: 'e.g. hero.jpg, img/banner.png, or photo1',
+          },
+        },
+      ],
+    },
+    {
       name: 'htmlCode',
       type: 'code',
       required: true,
@@ -581,7 +609,7 @@ export const Html5EmbedBlock: Block = {
       admin: {
         language: 'html',
         description:
-          'Paste HTML5 markup, inline <style>, <svg>, <video>, or interactive <script> code.',
+          'Paste HTML5 markup, inline <style>, <svg>, <video>, or interactive <script> code. Reference any attached image directly by filename (e.g. src="hero.jpg") or alias.',
       },
     },
     {
