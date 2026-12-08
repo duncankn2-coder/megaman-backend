@@ -67,6 +67,45 @@ function createSiteFields(): Field[] {
       ],
     },
     {
+      name: 'subNavItems',
+      type: 'array',
+      label: 'Horizontal Menu Bar Items (Optional)',
+      admin: {
+        description:
+          'Optional custom anchor links displayed in the horizontal menu bar below the hero banner. If left empty, links are generated automatically from page sections (with "Opt-out" pinned on the far right).',
+      },
+      fields: [
+        {
+          name: 'label',
+          type: 'text',
+          required: true,
+          label: 'Menu Label',
+          admin: {
+            placeholder: 'e.g. Overview, Features, Opt-out',
+          },
+        },
+        {
+          name: 'anchorId',
+          type: 'text',
+          required: true,
+          label: 'Target Section Anchor ID',
+          admin: {
+            placeholder: 'e.g. opt-out, features, downloads, compatible-products',
+          },
+        },
+        {
+          name: 'align',
+          type: 'select',
+          defaultValue: 'left',
+          label: 'Alignment',
+          options: [
+            { label: 'Left Side', value: 'left' },
+            { label: 'Right Side', value: 'right' },
+          ],
+        },
+      ],
+    },
+    {
       name: 'highlights',
       type: 'array',
       label: 'Key Features / Highlights',
