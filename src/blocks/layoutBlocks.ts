@@ -90,6 +90,38 @@ export const subtitleStyleFields: Field[] = [
   },
 ];
 
+export const descriptionColorFields: Field[] = [
+  {
+    type: 'row',
+    fields: [
+      {
+        name: 'descriptionColor',
+        type: 'select',
+        label: 'Description Color',
+        defaultValue: 'default',
+        admin: { width: '50%' },
+        options: [
+          { label: 'Default', value: 'default' },
+          { label: 'Dark (#111827)', value: 'dark' },
+          { label: 'White (#FFFFFF)', value: 'white' },
+          { label: 'Megaman Blue (#005288)', value: 'blue' },
+          { label: 'Muted Gray (#6B7280)', value: 'muted' },
+          { label: 'Custom Hex', value: 'custom' },
+        ],
+      },
+      {
+        name: 'descriptionCustomColor',
+        type: 'text',
+        label: 'Custom Description Color (Hex, e.g. #FF5500)',
+        admin: {
+          width: '50%',
+          condition: (data, siblingData) => siblingData?.descriptionColor === 'custom',
+        },
+      },
+    ],
+  },
+];
+
 export const HeroBlock: Block = {
   slug: 'hero',
   labels: {
@@ -129,6 +161,7 @@ export const HeroBlock: Block = {
           type: 'textarea',
           label: 'Slide Short Description',
         },
+        ...descriptionColorFields,
         {
           name: 'image',
           type: 'upload',
