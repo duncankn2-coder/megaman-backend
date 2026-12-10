@@ -31,17 +31,30 @@ export const titleStyleFields: Field[] = [
     ],
   },
   {
-    name: 'titleSize',
-    type: 'select',
-    label: 'Title Size',
-    defaultValue: 'default',
-    options: [
-      { label: 'Default', value: 'default' },
-      { label: 'Small (24px)', value: 'sm' },
-      { label: 'Medium (30px)', value: 'md' },
-      { label: 'Large (36px)', value: 'lg' },
-      { label: 'Extra Large (48px)', value: 'xl' },
-      { label: 'Huge (60px)', value: '2xl' },
+    type: 'row',
+    fields: [
+      {
+        name: 'titleSize',
+        type: 'select',
+        label: 'Title Size',
+        defaultValue: 'default',
+        admin: { width: '50%' },
+        options: [
+          { label: 'Default', value: 'default' },
+          { label: 'Small (24px)', value: 'sm' },
+          { label: 'Medium (30px)', value: 'md' },
+          { label: 'Large (36px)', value: 'lg' },
+          { label: 'Extra Large (48px)', value: 'xl' },
+          { label: 'Huge (60px)', value: '2xl' },
+        ],
+      },
+      {
+        name: 'titleBold',
+        type: 'checkbox',
+        label: 'Bold Title',
+        defaultValue: false,
+        admin: { width: '50%' },
+      },
     ],
   },
 ];
@@ -77,20 +90,33 @@ export const subtitleStyleFields: Field[] = [
     ],
   },
   {
-    name: 'subtitleSize',
-    type: 'select',
-    label: 'Subtitle Size',
-    defaultValue: 'default',
-    options: [
-      { label: 'Default (10px tracking-widest)', value: 'default' },
-      { label: 'Small (12px)', value: 'sm' },
-      { label: 'Medium (14px)', value: 'md' },
-      { label: 'Large (16px)', value: 'lg' },
+    type: 'row',
+    fields: [
+      {
+        name: 'subtitleSize',
+        type: 'select',
+        label: 'Subtitle Size',
+        defaultValue: 'default',
+        admin: { width: '50%' },
+        options: [
+          { label: 'Default (10px tracking-widest)', value: 'default' },
+          { label: 'Small (12px)', value: 'sm' },
+          { label: 'Medium (14px)', value: 'md' },
+          { label: 'Large (16px)', value: 'lg' },
+        ],
+      },
+      {
+        name: 'subtitleBold',
+        type: 'checkbox',
+        label: 'Bold Subtitle',
+        defaultValue: true,
+        admin: { width: '50%' },
+      },
     ],
   },
 ];
 
-export const descriptionColorFields: Field[] = [
+export const descriptionStyleFields: Field[] = [
   {
     type: 'row',
     fields: [
@@ -120,7 +146,37 @@ export const descriptionColorFields: Field[] = [
       },
     ],
   },
+  {
+    type: 'row',
+    fields: [
+      {
+        name: 'descriptionSize',
+        type: 'select',
+        label: 'Description Size',
+        defaultValue: 'default',
+        admin: { width: '50%' },
+        options: [
+          { label: 'Default (14px / 16px)', value: 'default' },
+          { label: 'Extra Small (12px)', value: 'xs' },
+          { label: 'Small (14px)', value: 'sm' },
+          { label: 'Medium (16px)', value: 'md' },
+          { label: 'Large (18px)', value: 'lg' },
+          { label: 'Extra Large (20px)', value: 'xl' },
+          { label: '2X Large (24px)', value: '2xl' },
+        ],
+      },
+      {
+        name: 'descriptionBold',
+        type: 'checkbox',
+        label: 'Bold Description',
+        defaultValue: false,
+        admin: { width: '50%' },
+      },
+    ],
+  },
 ];
+
+export const descriptionColorFields = descriptionStyleFields;
 
 export const HeroBlock: Block = {
   slug: 'hero',
@@ -161,7 +217,7 @@ export const HeroBlock: Block = {
           type: 'textarea',
           label: 'Slide Short Description',
         },
-        ...descriptionColorFields,
+        ...descriptionStyleFields,
         {
           name: 'image',
           type: 'upload',
