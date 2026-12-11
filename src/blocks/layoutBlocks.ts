@@ -216,6 +216,9 @@ export const HeroBlock: Block = {
           name: 'description',
           type: 'textarea',
           label: 'Slide Short Description',
+          admin: {
+            description: 'Supports Markdown hyperlinks, e.g. [Learn more](/light-management/ingenium-matter) or [Website](https://example.com).',
+          },
         },
         ...descriptionStyleFields,
         {
@@ -354,6 +357,9 @@ export const EditorialBlock: Block = {
       name: 'content',
       type: 'textarea',
       label: 'Section Narrative Content',
+      admin: {
+        description: 'Supports Markdown hyperlinks, e.g. [Learn more](/light-management/ingenium-matter) or [Website](https://example.com).',
+      },
     },
     {
       name: 'image',
@@ -580,6 +586,9 @@ export const ScrollVideoBlock: Block = {
           name: 'content',
           type: 'textarea',
           label: 'Caption Narrative Text',
+          admin: {
+            description: 'Supports Markdown hyperlinks, e.g. [Learn more](/light-management/ingenium-matter) or [Website](https://example.com).',
+          },
         },
         {
           name: 'align',

@@ -111,6 +111,9 @@ export const Families: CollectionConfig = {
       name: 'description',
       type: 'textarea',
       required: true,
+      admin: {
+        description: 'Supports Markdown hyperlinks, e.g. [Learn more](/light-management/ingenium-matter) or [Website](https://example.com).',
+      },
     },
     {
       name: 'categories',
