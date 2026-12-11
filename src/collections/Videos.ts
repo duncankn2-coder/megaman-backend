@@ -15,8 +15,9 @@ export const Videos: CollectionConfig = {
   slug: 'videos',
   admin: {
     useAsTitle: 'title',
-    defaultColumns: ['title', 'category', 'youtubeLink'],
+    defaultColumns: ['title', 'priority', 'category', 'youtubeLink'],
   },
+  defaultSort: '-priority',
   access: {
     read: () => true, // Allow anyone to read videos
     create: ({ req }) => !!req.user, // Only authenticated users can create
@@ -59,6 +60,17 @@ export const Videos: CollectionConfig = {
       type: 'checkbox',
       label: 'Hide Title',
       defaultValue: false,
+    },
+    {
+      name: 'priority',
+      type: 'number',
+      label: 'Priority',
+      defaultValue: 0,
+      index: true,
+      admin: {
+        position: 'sidebar',
+        description: 'Display priority on the Videos page. Higher numbers appear first (e.g. 100 before 10). Default is 0.',
+      },
     },
     {
       name: 'description',

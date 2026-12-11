@@ -9,7 +9,9 @@ export const Projects: CollectionConfig = {
   slug: 'projects',
   admin: {
     useAsTitle: 'title',
+    defaultColumns: ['title', 'priority', 'applicationType', 'location', 'updatedAt'],
   },
+  defaultSort: '-priority',
   access: {
     read: () => true, // Allow anyone to read projects
     create: ({ req }) => !!req.user, // Only authenticated users can create
@@ -167,6 +169,17 @@ export const Projects: CollectionConfig = {
       unique: true,
       admin: {
         description: 'URL-friendly identifier (auto-generated from title if left blank)',
+      },
+    },
+    {
+      name: 'priority',
+      type: 'number',
+      label: 'Priority',
+      defaultValue: 0,
+      index: true,
+      admin: {
+        position: 'sidebar',
+        description: 'Display priority on the Projects page. Higher numbers appear first (e.g. 100 before 10). Default is 0.',
       },
     },
     {
