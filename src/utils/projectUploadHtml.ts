@@ -186,6 +186,7 @@ export const projectUploadHtml = `<!DOCTYPE html>
             </div>
           </div>
           <textarea id="projectDesc" name="description" rows="6" placeholder="Project overview and narrative paragraphs..."></textarea>
+          <div class="hint">Supports Markdown hyperlinks, e.g. [Learn more](/products) or [Website](https://example.com).</div>
         </div>
 
         <div class="field">

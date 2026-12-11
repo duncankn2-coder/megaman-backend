@@ -189,6 +189,9 @@ export const Projects: CollectionConfig = {
     {
       name: 'description',
       type: 'textarea',
+      admin: {
+        description: 'Supports Markdown hyperlinks, e.g. [Learn more](/products) or [Website](https://example.com).',
+      },
     },
     {
       name: 'location',
