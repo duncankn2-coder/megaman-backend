@@ -231,6 +231,57 @@ export const Products: CollectionConfig = {
         }
       },
     },
+    {
+      path: '/driver-bulk-import',
+      method: 'post',
+      handler: async (req) => {
+        if (!req.user) {
+          return new Response(JSON.stringify({ error: 'Unauthorized' }), {
+            status: 401,
+            headers: { 'Content-Type': 'application/json' },
+          });
+        }
+
+        try {
+          const { processDriverBulkImport } = await import('../utils/driverBulkImporter');
+
+          const formData = await (req as any).formData();
+          const generalXlsxFile = formData.get('generalXlsx');
+          const skuXlsxFile = formData.get('skuXlsx');
+          const defaultFamily = String(formData.get('defaultFamily') || '').trim() || undefined;
+
+          const hasGeneral = generalXlsxFile instanceof Blob && generalXlsxFile.size > 0;
+          const hasSku = skuXlsxFile instanceof Blob && skuXlsxFile.size > 0;
+
+          if (!hasGeneral && !hasSku) {
+            return new Response(JSON.stringify({ error: 'At least one Driver General Data XLSX or Driver SKU MM Code XLSX file is required.' }), {
+              status: 400,
+              headers: { 'Content-Type': 'application/json' },
+            });
+          }
+
+          const generalXlsxBuffer = hasGeneral
+            ? Buffer.from(await (generalXlsxFile as Blob).arrayBuffer())
+            : undefined;
+          const skuXlsxBuffer = hasSku
+            ? Buffer.from(await (skuXlsxFile as Blob).arrayBuffer())
+            : undefined;
+
+          const result = await processDriverBulkImport(req.payload, generalXlsxBuffer, skuXlsxBuffer, { defaultFamily });
+
+          return new Response(JSON.stringify(result), {
+            status: 200,
+            headers: { 'Content-Type': 'application/json' },
+          });
+        } catch (error: any) {
+          console.error('Error in driver-bulk-import POST handler:', error);
+          return new Response(JSON.stringify({ error: error.message || 'An error occurred during driver import' }), {
+            status: 500,
+            headers: { 'Content-Type': 'application/json' },
+          });
+        }
+      },
+    },
 
     {
       path: '/json-import',

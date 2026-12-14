@@ -59,6 +59,22 @@ export async function fetchSpecifications(modelNumber: string, mmCode?: string) 
         }
         return specs;
       }
+
+      // Search in driver by mm_code or customer_model_no_new
+      const driverCollection = db.collection('driver');
+      specDoc = await driverCollection.findOne({
+        $or: [
+          { mm_code: { $regex: new RegExp(escapeRegex(cleanMm), 'i') } },
+          { customer_model_no_new: cleanMm }
+        ]
+      });
+      if (specDoc) {
+        const { _id, __v, ...specs } = specDoc;
+        if (specDoc.product_type !== undefined) {
+          specs.categories = specDoc.product_type;
+        }
+        return specs;
+      }
     }
 
     // 2. Try exact match on customer_model_no_new in luminaire collection
@@ -72,6 +88,15 @@ export async function fetchSpecifications(modelNumber: string, mmCode?: string) 
 
       if (!specDoc) {
         specDoc = await lightSourceCollection.findOne({ yk_model_no: modelNumber });
+      }
+    }
+
+    // 3b. Fallback: Try exact match in driver collection
+    if (!specDoc) {
+      const driverCollection = db.collection('driver');
+      specDoc = await driverCollection.findOne({ customer_model_no_new: modelNumber });
+      if (!specDoc) {
+        specDoc = await driverCollection.findOne({ yk_model_no: modelNumber });
       }
     }
 
@@ -102,6 +127,22 @@ export async function fetchSpecifications(modelNumber: string, mmCode?: string) 
 
             specDoc = lsCandidates.find(c =>
               cleanModel(c.new_erp_model_no) === cleanTarget ||
+              cleanModel(c.yk_model_no) === cleanTarget
+            ) || null;
+          }
+
+          // Search driver candidates if still not found
+          if (!specDoc) {
+            const driverCollection = db.collection('driver');
+            const driverCandidates = await driverCollection.find({
+              $or: [
+                { customer_model_no_new: { $regex: new RegExp('^' + safePrefix, 'i') } },
+                { yk_model_no: { $regex: new RegExp('^' + safePrefix, 'i') } }
+              ]
+            }).limit(500).toArray();
+
+            specDoc = driverCandidates.find(c =>
+              cleanModel(c.customer_model_no_new) === cleanTarget ||
               cleanModel(c.yk_model_no) === cleanTarget
             ) || null;
           }

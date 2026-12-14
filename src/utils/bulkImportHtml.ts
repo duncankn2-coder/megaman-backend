@@ -385,6 +385,7 @@ export const bulkImportHtml = `
                 <div class="tabs">
                     <button class="tab-btn active" id="tabSkuBtn" onclick="switchTab('sku')">📦 Luminaire</button>
                     <button class="tab-btn" id="tabLightSourceBtn" onclick="switchTab('lightSource')">💡 Light Source</button>
+                    <button class="tab-btn" id="tabDriverBtn" onclick="switchTab('driver')">🔌 Driver</button>
                     <button class="tab-btn" id="tabLegacyBtn" onclick="switchTab('legacy')">🔄 Legacy JSON/XLSX</button>
                 </div>
                 
@@ -435,6 +436,43 @@ export const bulkImportHtml = `
                             </div>
 
                             <button type="button" onclick="triggerLightSourceBulkImport()" class="btn-submit" id="lightSourceSubmitBtn" disabled>Start Light Source Bulk Import</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Tab 4: Driver Importer -->
+                <div class="tab-content" id="driverTabContent">
+                    <form id="driverImportForm" onsubmit="event.preventDefault();">
+                        <div class="dropzone-container">
+                            <!-- Input 1: Driver General Data XLSX -->
+                            <div class="dropzone-wrapper">
+                                <input type="file" id="driverGeneralXlsxInput" name="generalXlsx" accept=".xlsx" style="display: none;">
+                                <div class="dropzone" id="driverGeneralXlsxDropzone">
+                                    <button type="button" class="dropzone-clear-btn" id="driverGeneralXlsxClearBtn" onclick="clearFile(event, 'driverGeneralXlsx')">&times;</button>
+                                    <span class="dropzone-icon">🔌</span>
+                                    <div class="dropzone-text" id="driverGeneralXlsxText">1. Driver General Data Spreadsheet (.xlsx)</div>
+                                    <div class="dropzone-hint">Upload Driver General Data sheet (e.g. driver-general-data.xlsx)</div>
+                                </div>
+                            </div>
+
+                            <!-- Input 2: Driver SKU MM Code XLSX -->
+                            <div class="dropzone-wrapper">
+                                <input type="file" id="driverSkuXlsxInput" name="skuXlsx" accept=".xlsx" style="display: none;">
+                                <div class="dropzone" id="driverSkuXlsxDropzone">
+                                    <button type="button" class="dropzone-clear-btn" id="driverSkuXlsxClearBtn" onclick="clearFile(event, 'driverSkuXlsx')">&times;</button>
+                                    <span class="dropzone-icon">📋</span>
+                                    <div class="dropzone-text" id="driverSkuXlsxText">2. Driver SKU MM Code Spreadsheet (.xlsx)</div>
+                                    <div class="dropzone-hint">Upload Driver SKU MM Code sheet (e.g. product mm code_infinite drivers.xlsx)</div>
+                                </div>
+                            </div>
+
+                            <!-- Optional Default Family -->
+                            <div style="display:flex; flex-direction:column; gap:6px; text-align:left;">
+                                <label for="driverDefaultFamilyInput" style="font-size:12px; font-weight:600; color:var(--primary);">Default Family / Series Name (Optional)</label>
+                                <input type="text" id="driverDefaultFamilyInput" placeholder="e.g. Infinite IoT Drivers — used if Excel Series name is blank" style="width:100%; padding:10px 12px; border:1px solid var(--border-color); border-radius:8px; font-size:13px; font-family:inherit; background:#fff; color:var(--text-main);" />
+                            </div>
+
+                            <button type="button" onclick="triggerDriverBulkImport()" class="btn-submit" id="driverSubmitBtn" disabled>Start Driver Bulk Import</button>
                         </div>
                     </form>
                 </div>
@@ -531,6 +569,20 @@ export const bulkImportHtml = `
                     </div>
                 </div>
 
+                <div id="driverGuidelines" class="tab-guideline" style="display: none;">
+                    <div style="display:flex; flex-direction:column; gap:16px;">
+                        <div>
+                            <h3 style="font-size:13px; font-weight:600; margin-bottom:6px; color:var(--primary);">🔌 Driver General Data &amp; MM Code Import</h3>
+                            <ul style="list-style-type: none; display: flex; flex-direction: column; gap: 8px;">
+                                <li><strong>General Data (Col H):</strong> Uses <code>Customer Model No. (NEW ErP)</code> as the base Driver Product model and syncs electrical, dimming, MCB, surge, and mechanical columns into <code>general_data.driver</code>.</li>
+                                <li><strong>SKU MM Code (Col C &amp; J):</strong> Links Driver SKUs (e.g. <code>MM11816</code>) to their parent Driver Product by matching <code>Model No</code> (Col C) with the General Data model, keeping multi-wattage (e.g. <code>28/32/36/40</code>) and output current strings intact.</li>
+                                <li><strong>Auto MM Code Fallback:</strong> If a Driver General Data sheet already includes an MM Code in Column J without a separate MM Code file, SKUs are created automatically.</li>
+                                <li><strong>Default Family:</strong> Enter a fallback Family / Series Name if the spreadsheet&apos;s <code>Series name</code> column is blank.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
                 <div id="legacyGuidelines" class="tab-guideline" style="display: none;">
                     <div style="display:flex; flex-direction:column; gap:16px;">
                         <div>
@@ -567,13 +619,13 @@ export const bulkImportHtml = `
     </div>
 
     <script>
-        const files = { json: null, converter: null, generalXlsx: null, skuXlsx: null, lightSourceXlsx: null };
+        const files = { json: null, converter: null, generalXlsx: null, skuXlsx: null, lightSourceXlsx: null, driverGeneralXlsx: null, driverSkuXlsx: null };
 
         function resetFiles() {
             for (const key in files) {
                 files[key] = null;
             }
-            ['json', 'converter', 'generalXlsx', 'skuXlsx', 'lightSourceXlsx'].forEach(type => {
+            ['json', 'converter', 'generalXlsx', 'skuXlsx', 'lightSourceXlsx', 'driverGeneralXlsx', 'driverSkuXlsx'].forEach(type => {
                 const input = document.getElementById(type + 'Input');
                 if (input) input.value = '';
                 const dropzone = document.getElementById(type + 'Dropzone');
@@ -583,6 +635,7 @@ export const bulkImportHtml = `
             });
             document.getElementById('skuSubmitBtn').disabled = true;
             document.getElementById('lightSourceSubmitBtn').disabled = true;
+            document.getElementById('driverSubmitBtn').disabled = true;
             document.getElementById('jsonSubmitBtn').disabled = true;
             document.getElementById('converterSubmitBtn').disabled = true;
         }
@@ -600,6 +653,10 @@ export const bulkImportHtml = `
                 document.getElementById('tabLightSourceBtn').classList.add('active');
                 document.getElementById('lightSourceTabContent').classList.add('active');
                 document.getElementById('lightSourceGuidelines').style.display = 'block';
+            } else if (tab === 'driver') {
+                document.getElementById('tabDriverBtn').classList.add('active');
+                document.getElementById('driverTabContent').classList.add('active');
+                document.getElementById('driverGuidelines').style.display = 'block';
             } else {
                 document.getElementById('tabLegacyBtn').classList.add('active');
                 document.getElementById('legacyTabContent').classList.add('active');
@@ -608,7 +665,7 @@ export const bulkImportHtml = `
         }
 
         // Initialize drag and drop events for all dropzones
-        ['json', 'converter', 'generalXlsx', 'skuXlsx', 'lightSourceXlsx'].forEach(type => {
+        ['json', 'converter', 'generalXlsx', 'skuXlsx', 'lightSourceXlsx', 'driverGeneralXlsx', 'driverSkuXlsx'].forEach(type => {
             const dropzone = document.getElementById(type + 'Dropzone');
             const input = document.getElementById(type + 'Input');
             if (!dropzone || !input) return;
@@ -658,6 +715,10 @@ export const bulkImportHtml = `
             const lsBtn = document.getElementById('lightSourceSubmitBtn');
             lsBtn.disabled = !files.lightSourceXlsx;
 
+            // Validate Driver import button
+            const drvBtn = document.getElementById('driverSubmitBtn');
+            drvBtn.disabled = !(files.driverGeneralXlsx || files.driverSkuXlsx);
+
             // Validate Legacy buttons
             document.getElementById('jsonSubmitBtn').disabled = !files.json;
             document.getElementById('converterSubmitBtn').disabled = !files.converter;
@@ -684,6 +745,10 @@ export const bulkImportHtml = `
             const lsBtn = document.getElementById('lightSourceSubmitBtn');
             lsBtn.disabled = !files.lightSourceXlsx;
 
+            // Validate Driver import button
+            const drvBtn = document.getElementById('driverSubmitBtn');
+            drvBtn.disabled = !(files.driverGeneralXlsx || files.driverSkuXlsx);
+
             // Validate Legacy buttons
             document.getElementById('jsonSubmitBtn').disabled = !files.json;
             document.getElementById('converterSubmitBtn').disabled = !files.converter;
@@ -696,6 +761,8 @@ export const bulkImportHtml = `
                 case 'generalXlsx': return '1. General Data Spreadsheet (.xlsx)';
                 case 'skuXlsx': return '2. SKU MM Code Spreadsheet (.xlsx)';
                 case 'lightSourceXlsx': return '1. Light Source General Data (.xlsx)';
+                case 'driverGeneralXlsx': return '1. Driver General Data Spreadsheet (.xlsx)';
+                case 'driverSkuXlsx': return '2. Driver SKU MM Code Spreadsheet (.xlsx)';
             }
         }
 
@@ -815,6 +882,21 @@ export const bulkImportHtml = `
             const formData = new FormData();
             formData.append('xlsx', files.lightSourceXlsx);
             uploadAndProcess('/api/products/light-source-bulk-import', formData, 'lightSourceSubmitBtn', true);
+        }
+
+        function triggerDriverBulkImport() {
+            const formData = new FormData();
+            if (files.driverGeneralXlsx) {
+                formData.append('generalXlsx', files.driverGeneralXlsx);
+            }
+            if (files.driverSkuXlsx) {
+                formData.append('skuXlsx', files.driverSkuXlsx);
+            }
+            const defaultFamEl = document.getElementById('driverDefaultFamilyInput');
+            if (defaultFamEl && defaultFamEl.value && defaultFamEl.value.trim()) {
+                formData.append('defaultFamily', defaultFamEl.value.trim());
+            }
+            uploadAndProcess('/api/products/driver-bulk-import', formData, 'driverSubmitBtn', true);
         }
 
         function triggerJsonImport() {
