@@ -368,6 +368,21 @@ export const EditorialBlock: Block = {
       label: 'Section Image',
     },
     {
+      name: 'imageFit',
+      type: 'select',
+      label: 'Section Image Fit',
+      defaultValue: 'cover',
+      admin: {
+        condition: (data, siblingData) => Boolean(siblingData?.image),
+        description: 'Choose how the Section Image fits its container: Cover crops to a fixed 450px box, Fit to Width fills the column width with natural height, and Fit to Height fits cleanly within the 450px height without cropping.',
+      },
+      options: [
+        { label: 'Default (Cover / Fill Box)', value: 'cover' },
+        { label: 'Fit to Width (Full Width, Natural Height)', value: 'fit-width' },
+        { label: 'Fit to Height (Fit 450px Height, No Crop)', value: 'fit-height' },
+      ],
+    },
+    {
       name: 'linkText',
       type: 'text',
       label: 'Action Link Text',
