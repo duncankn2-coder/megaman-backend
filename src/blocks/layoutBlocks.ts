@@ -326,6 +326,16 @@ export const CategoriesGridBlock: Block = {
   ],
 };
 
+export const SECTION_PADDING_OPTIONS = [
+  { label: 'Default (48px)', value: 'default' },
+  { label: 'None (0px)', value: 'none' },
+  { label: 'Extra Compact (16px)', value: 'xs' },
+  { label: 'Compact (32px)', value: 'sm' },
+  { label: 'Medium (48px)', value: 'md' },
+  { label: 'Comfortable (64px)', value: 'lg' },
+  { label: 'Spacious (96px)', value: 'xl' },
+];
+
 export const EditorialBlock: Block = {
   slug: 'editorial',
   labels: {
@@ -401,6 +411,27 @@ export const EditorialBlock: Block = {
         { label: 'Standard Editorial Block', value: 'grid' },
         { label: 'Split Screen (Left Image / Right Text)', value: 'split-left' },
         { label: 'Split Screen (Right Image / Left Text)', value: 'split-right' },
+      ],
+    },
+    {
+      type: 'row',
+      fields: [
+        {
+          name: 'paddingTop',
+          type: 'select',
+          label: 'Top Spacing',
+          defaultValue: 'default',
+          admin: { width: '50%' },
+          options: SECTION_PADDING_OPTIONS,
+        },
+        {
+          name: 'paddingBottom',
+          type: 'select',
+          label: 'Bottom Spacing',
+          defaultValue: 'default',
+          admin: { width: '50%' },
+          options: SECTION_PADDING_OPTIONS,
+        },
       ],
     },
   ],
