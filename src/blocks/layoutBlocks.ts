@@ -178,6 +178,40 @@ export const descriptionStyleFields: Field[] = [
 
 export const descriptionColorFields = descriptionStyleFields;
 
+export const SECTION_PADDING_OPTIONS = [
+  { label: 'Default', value: 'default' },
+  { label: 'None (0px)', value: 'none' },
+  { label: 'Extra Compact (16px)', value: 'xs' },
+  { label: 'Compact (32px)', value: 'sm' },
+  { label: 'Medium (48px)', value: 'md' },
+  { label: 'Comfortable (64px)', value: 'lg' },
+  { label: 'Spacious (96px)', value: 'xl' },
+];
+
+export const sectionSpacingFields: Field[] = [
+  {
+    type: 'row',
+    fields: [
+      {
+        name: 'paddingTop',
+        type: 'select',
+        label: 'Top Spacing',
+        defaultValue: 'default',
+        admin: { width: '50%' },
+        options: SECTION_PADDING_OPTIONS,
+      },
+      {
+        name: 'paddingBottom',
+        type: 'select',
+        label: 'Bottom Spacing',
+        defaultValue: 'default',
+        admin: { width: '50%' },
+        options: SECTION_PADDING_OPTIONS,
+      },
+    ],
+  },
+];
+
 export const HeroBlock: Block = {
   slug: 'hero',
   labels: {
@@ -253,6 +287,7 @@ export const HeroBlock: Block = {
         },
       ],
     },
+    ...sectionSpacingFields,
   ],
 };
 
@@ -323,18 +358,9 @@ export const CategoriesGridBlock: Block = {
         },
       ],
     },
+    ...sectionSpacingFields,
   ],
 };
-
-export const SECTION_PADDING_OPTIONS = [
-  { label: 'Default (48px)', value: 'default' },
-  { label: 'None (0px)', value: 'none' },
-  { label: 'Extra Compact (16px)', value: 'xs' },
-  { label: 'Compact (32px)', value: 'sm' },
-  { label: 'Medium (48px)', value: 'md' },
-  { label: 'Comfortable (64px)', value: 'lg' },
-  { label: 'Spacious (96px)', value: 'xl' },
-];
 
 export const EditorialBlock: Block = {
   slug: 'editorial',
@@ -413,27 +439,7 @@ export const EditorialBlock: Block = {
         { label: 'Split Screen (Right Image / Left Text)', value: 'split-right' },
       ],
     },
-    {
-      type: 'row',
-      fields: [
-        {
-          name: 'paddingTop',
-          type: 'select',
-          label: 'Top Spacing',
-          defaultValue: 'default',
-          admin: { width: '50%' },
-          options: SECTION_PADDING_OPTIONS,
-        },
-        {
-          name: 'paddingBottom',
-          type: 'select',
-          label: 'Bottom Spacing',
-          defaultValue: 'default',
-          admin: { width: '50%' },
-          options: SECTION_PADDING_OPTIONS,
-        },
-      ],
-    },
+    ...sectionSpacingFields,
   ],
 };
 
@@ -474,6 +480,7 @@ export const HighlightProductsBlock: Block = {
       required: true,
       label: 'Select Products to Highlight',
     },
+    ...sectionSpacingFields,
   ],
 };
 
@@ -514,6 +521,7 @@ export const InspirationBlock: Block = {
       required: true,
       label: 'Select Projects to Display',
     },
+    ...sectionSpacingFields,
   ],
 };
 
@@ -566,6 +574,7 @@ export const NewsBlock: Block = {
         condition: (data, siblingData) => siblingData?.source === 'custom',
       },
     },
+    ...sectionSpacingFields,
   ],
 };
 
@@ -671,6 +680,7 @@ export const ScrollVideoBlock: Block = {
         },
       ],
     },
+    ...sectionSpacingFields,
   ],
 };
 
@@ -772,6 +782,7 @@ export const Html5EmbedBlock: Block = {
       defaultValue: false,
       label: 'Full-Width Container (Edge-to-Edge)',
     },
+    ...sectionSpacingFields,
   ],
 };
 
@@ -808,5 +819,6 @@ export const RichTextSectionBlock: Block = {
       required: true,
       label: 'Content',
     },
+    ...sectionSpacingFields,
   ],
 };
