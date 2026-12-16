@@ -23,6 +23,8 @@ import { RelationshipFeatureClient as RelationshipFeatureClient_e70f5e05f09f93e0
 import { BlockquoteFeatureClient as BlockquoteFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { HorizontalRuleFeatureClient as HorizontalRuleFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { InlineToolbarFeatureClient as InlineToolbarFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
+import { MegamanIcon as MegamanIcon_ae080389030ae6c49d5ea9f78f54c8f0 } from '../../../components/MegamanLogo'
+import { MegamanLogo as MegamanLogo_ae080389030ae6c49d5ea9f78f54c8f0 } from '../../../components/MegamanLogo'
 import { BulkImportLink as BulkImportLink_d09031a738eeafa57af91f279036612b } from '../../../components/BulkImportLink'
 import { VercelBlobClientUploadHandler as VercelBlobClientUploadHandler_16c82c5e25f430251a3e3ba57219ff4e } from '@payloadcms/storage-vercel-blob/client'
 
@@ -52,6 +54,8 @@ export const importMap = {
   "@payloadcms/richtext-lexical/client#BlockquoteFeatureClient": BlockquoteFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/richtext-lexical/client#HorizontalRuleFeatureClient": HorizontalRuleFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/richtext-lexical/client#InlineToolbarFeatureClient": InlineToolbarFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
+  "/components/MegamanLogo#MegamanIcon": MegamanIcon_ae080389030ae6c49d5ea9f78f54c8f0,
+  "/components/MegamanLogo#MegamanLogo": MegamanLogo_ae080389030ae6c49d5ea9f78f54c8f0,
   "/components/BulkImportLink#BulkImportLink": BulkImportLink_d09031a738eeafa57af91f279036612b,
   "@payloadcms/storage-vercel-blob/client#VercelBlobClientUploadHandler": VercelBlobClientUploadHandler_16c82c5e25f430251a3e3ba57219ff4e
 }

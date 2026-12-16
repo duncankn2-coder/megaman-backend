@@ -21,3 +21,11 @@ table td,
 table th {
   vertical-align: top;
 }
+
+/* Allow rectangular MEGAMAN logo in top-left Admin header */
+.step-nav__home {
+  width: auto !important;
+  height: auto !important;
+  display: inline-flex !important;
+  align-items: center;
+}

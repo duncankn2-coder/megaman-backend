@@ -50,10 +50,24 @@ const allowedOrigins = Array.from(
 export default buildConfig({
   admin: {
     user: Users.slug,
+    meta: {
+      titleSuffix: ' — MEGAMAN® CMS',
+      icons: [
+        {
+          rel: 'icon',
+          type: 'image/x-icon',
+          url: '/favicon.ico',
+        },
+      ],
+    },
     importMap: {
       baseDir: path.resolve(dirname),
     },
     components: {
+      graphics: {
+        Logo: '/components/MegamanLogo#MegamanLogo',
+        Icon: '/components/MegamanLogo#MegamanIcon',
+      },
       afterNavLinks: [
         '/components/BulkImportLink#BulkImportLink'
       ],
