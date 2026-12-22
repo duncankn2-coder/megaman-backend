@@ -2,6 +2,11 @@ import type { CollectionConfig } from 'payload'
 
 export const Media: CollectionConfig = {
   slug: 'media',
+  admin: {
+    useAsTitle: 'alt',
+    listSearchableFields: ['alt', 'filename'],
+    defaultColumns: ['filename', 'alt', 'type', 'updatedAt'],
+  },
   upload: {
     staticDir: 'public/media',
     mimeTypes: [
@@ -92,6 +97,9 @@ export const Media: CollectionConfig = {
       ({ doc }) => {
         if (doc && typeof doc.url === 'string' && doc.url.includes('%25')) {
           doc.url = doc.url.replace(/%25([0-9A-Fa-f]{2})/g, '%$1');
+        }
+        if (doc && !doc.alt && doc.filename) {
+          doc.alt = doc.filename;
         }
         return doc;
       },
