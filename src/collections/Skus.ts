@@ -1,6 +1,18 @@
 import { CollectionConfig } from 'payload';
 import { createRevalidateHooks } from '../utils/revalidateFrontend';
 
+const mergeLegacySingleIntoPlural = (doc: any, singleKey: string, pluralKey: string) => {
+  const single = doc?.[singleKey];
+  if (!single) return;
+  const getId = (v: any) => (typeof v === 'object' && v !== null ? String(v.id ?? v._id ?? '') : String(v ?? ''));
+  const singleId = getId(single);
+  if (!singleId) return;
+  const existing = Array.isArray(doc[pluralKey]) ? doc[pluralKey] : [];
+  if (!existing.some((item: any) => getId(item) === singleId)) {
+    doc[pluralKey] = [single, ...existing];
+  }
+};
+
 export const Skus: CollectionConfig = {
   slug: 'skus',
   admin: {
@@ -29,7 +41,29 @@ export const Skus: CollectionConfig = {
     update: ({ req }) => !!req.user, // Only authenticated users can update
     delete: ({ req }) => !!req.user, // Only authenticated users can delete
   },
-  hooks: createRevalidateHooks(() => ['/families/[id]', '/products']),
+  hooks: {
+    ...createRevalidateHooks(() => ['/families/[id]', '/products']),
+    beforeChange: [
+      ({ data }) => {
+        if (data) {
+          if (data.lightSpectrumGraphs !== undefined) data.lightSpectrumGraph = null;
+          if (data.photometryIesFiles !== undefined) data.photometryIes = null;
+          if (data.photometricPolarDiagrams !== undefined) data.photometricPolarDiagram = null;
+          if (data.beamAngleDiagrams !== undefined) data.beamAngleDiagram = null;
+        }
+        return data;
+      },
+    ],
+    afterRead: [
+      ({ doc }) => {
+        mergeLegacySingleIntoPlural(doc, 'lightSpectrumGraph', 'lightSpectrumGraphs');
+        mergeLegacySingleIntoPlural(doc, 'photometryIes', 'photometryIesFiles');
+        mergeLegacySingleIntoPlural(doc, 'photometricPolarDiagram', 'photometricPolarDiagrams');
+        mergeLegacySingleIntoPlural(doc, 'beamAngleDiagram', 'beamAngleDiagrams');
+        return doc;
+      },
+    ],
+  },
   fields: [
     {
       name: 'name',
@@ -145,6 +179,9 @@ export const Skus: CollectionConfig = {
       type: 'upload',
       relationTo: 'media',
       label: 'IES Photometrics File',
+      admin: {
+        hidden: true,
+      },
     },
     {
       name: 'photometryIesFiles',
@@ -161,6 +198,9 @@ export const Skus: CollectionConfig = {
       type: 'upload',
       relationTo: 'media',
       label: 'Light Spectrum Graph Image',
+      admin: {
+        hidden: true,
+      },
     },
     {
       name: 'lightSpectrumGraphs',
@@ -183,6 +223,9 @@ export const Skus: CollectionConfig = {
       type: 'upload',
       relationTo: 'media',
       label: 'Photometric Polar Diagram Image',
+      admin: {
+        hidden: true,
+      },
     },
     {
       name: 'photometricPolarDiagrams',
@@ -199,6 +242,9 @@ export const Skus: CollectionConfig = {
       type: 'upload',
       relationTo: 'media',
       label: 'Beam Angle Diagram Image',
+      admin: {
+        hidden: true,
+      },
     },
     {
       name: 'beamAngleDiagrams',

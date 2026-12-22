@@ -15,6 +15,18 @@ import {
 
 export { DATASHEET_PARAMETER_OPTIONS };
 
+const mergeLegacySingleIntoPlural = (doc: any, singleKey: string, pluralKey: string) => {
+  const single = doc?.[singleKey];
+  if (!single) return;
+  const getId = (v: any) => (typeof v === 'object' && v !== null ? String(v.id ?? v._id ?? '') : String(v ?? ''));
+  const singleId = getId(single);
+  if (!singleId) return;
+  const existing = Array.isArray(doc[pluralKey]) ? doc[pluralKey] : [];
+  if (!existing.some((item: any) => getId(item) === singleId)) {
+    doc[pluralKey] = [single, ...existing];
+  }
+};
+
 export const Families: CollectionConfig = {
   slug: 'families',
   admin: {
@@ -39,6 +51,20 @@ export const Families: CollectionConfig = {
             .replace(/(^-|-$)+/g, '');
         }
         return data;
+      },
+    ],
+    beforeChange: [
+      ({ data }) => {
+        if (data && data.lightSpectrumGraphs !== undefined) data.lightSpectrumGraph = null;
+        if (data && data.photometryIesFiles !== undefined) data.photometryIes = null;
+        return data;
+      },
+    ],
+    afterRead: [
+      ({ doc }) => {
+        mergeLegacySingleIntoPlural(doc, 'lightSpectrumGraph', 'lightSpectrumGraphs');
+        mergeLegacySingleIntoPlural(doc, 'photometryIes', 'photometryIesFiles');
+        return doc;
       },
     ],
     afterChange: [
@@ -299,29 +325,23 @@ export const Families: CollectionConfig = {
       ],
     },
     {
-      type: 'row',
-      fields: [
-        {
-          name: 'lineDrawing',
-          type: 'upload',
-          relationTo: 'media',
-          label: 'Default Line Drawing / CAD Image',
-          admin: {
-            width: '50%',
-            description: 'Default dimensional line drawing image for this family. Automatically used in the product drawer if not individually specified on a product model.',
-          },
-        },
-        {
-          name: 'lightSpectrumGraph',
-          type: 'upload',
-          relationTo: 'media',
-          label: 'Default Spectrum Image / Light Spectrum Graph',
-          admin: {
-            width: '50%',
-            description: 'Default visible light spectrum (SPD) image for this family. Automatically used in the product drawer if not individually specified on a product model.',
-          },
-        },
-      ],
+      name: 'lineDrawing',
+      type: 'upload',
+      relationTo: 'media',
+      label: 'Default Line Drawing / CAD Image',
+      admin: {
+        description: 'Default dimensional line drawing image for this family. Automatically used in the product drawer if not individually specified on a product model.',
+      },
+    },
+    {
+      name: 'lightSpectrumGraph',
+      type: 'upload',
+      relationTo: 'media',
+      label: 'Default Spectrum Image / Light Spectrum Graph',
+      admin: {
+        hidden: true,
+        description: 'Default visible light spectrum (SPD) image for this family. Automatically used in the product drawer if not individually specified on a product model.',
+      },
     },
     {
       name: 'lightSpectrumGraphs',
@@ -334,29 +354,23 @@ export const Families: CollectionConfig = {
       },
     },
     {
-      type: 'row',
-      fields: [
-        {
-          name: 'photometryLdt',
-          type: 'upload',
-          relationTo: 'media',
-          label: 'DIALux LDT Photometrics File (.ZIP)',
-          admin: {
-            width: '50%',
-            description: 'Upload DIALux LDT photometric files packaged in a .ZIP archive for customer download. Automatically used in product downloads if not individually specified on a product model.',
-          },
-        },
-        {
-          name: 'photometryIes',
-          type: 'upload',
-          relationTo: 'media',
-          label: 'IES Photometrics File (.ZIP)',
-          admin: {
-            width: '50%',
-            description: 'Upload IES photometric calculation files packaged in a .ZIP archive for customer download. Automatically used in product downloads if not individually specified on a product model.',
-          },
-        },
-      ],
+      name: 'photometryLdt',
+      type: 'upload',
+      relationTo: 'media',
+      label: 'DIALux LDT Photometrics File (.ZIP)',
+      admin: {
+        description: 'Upload DIALux LDT photometric files packaged in a .ZIP archive for customer download. Automatically used in product downloads if not individually specified on a product model.',
+      },
+    },
+    {
+      name: 'photometryIes',
+      type: 'upload',
+      relationTo: 'media',
+      label: 'IES Photometrics File (.ZIP)',
+      admin: {
+        hidden: true,
+        description: 'Upload IES photometric calculation files packaged in a .ZIP archive for customer download. Automatically used in product downloads if not individually specified on a product model.',
+      },
     },
     {
       name: 'photometryIesFiles',

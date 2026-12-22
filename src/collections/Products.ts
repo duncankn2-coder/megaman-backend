@@ -3,6 +3,18 @@ import { fetchSpecifications } from '../utils/fetchSpecifications';
 import { bulkImportHtml } from '../utils/bulkImportHtml';
 import { revalidateFrontend } from '../utils/revalidateFrontend';
 
+const mergeLegacySingleIntoPlural = (doc: any, singleKey: string, pluralKey: string) => {
+  const single = doc?.[singleKey];
+  if (!single) return;
+  const getId = (v: any) => (typeof v === 'object' && v !== null ? String(v.id ?? v._id ?? '') : String(v ?? ''));
+  const singleId = getId(single);
+  if (!singleId) return;
+  const existing = Array.isArray(doc[pluralKey]) ? doc[pluralKey] : [];
+  if (!existing.some((item: any) => getId(item) === singleId)) {
+    doc[pluralKey] = [single, ...existing];
+  }
+};
+
 // Products Collection
 export const Products: CollectionConfig = {
   slug: 'products',
@@ -599,6 +611,13 @@ export const Products: CollectionConfig = {
   hooks: {
     beforeChange: [
       async ({ data, originalDoc }) => {
+        if (data) {
+          if (data.lightSpectrumGraphs !== undefined) data.lightSpectrumGraph = null;
+          if (data.photometryIesFiles !== undefined) data.photometryIes = null;
+          if (data.photometricPolarDiagrams !== undefined) data.photometricPolarDiagram = null;
+          if (data.beamAngleDiagrams !== undefined) data.beamAngleDiagram = null;
+        }
+
         // If specifications are already defined in the incoming data (i.e. manually pasted in UI),
         // do not overwrite them with MongoDB values unless the product name/SKU is changed.
         const nameChanged = originalDoc && data.name !== undefined && data.name !== originalDoc.name;
@@ -761,6 +780,11 @@ export const Products: CollectionConfig = {
     afterRead: [
       async ({ doc }) => {
         try {
+          mergeLegacySingleIntoPlural(doc, 'lightSpectrumGraph', 'lightSpectrumGraphs');
+          mergeLegacySingleIntoPlural(doc, 'photometryIes', 'photometryIesFiles');
+          mergeLegacySingleIntoPlural(doc, 'photometricPolarDiagram', 'photometricPolarDiagrams');
+          mergeLegacySingleIntoPlural(doc, 'beamAngleDiagram', 'beamAngleDiagrams');
+
           if (doc.families && typeof doc.families === 'object' && doc.families !== null) {
             const fam = doc.families as any;
             const famDi = fam.dismantleInstructionPdf;
@@ -947,6 +971,9 @@ export const Products: CollectionConfig = {
       type: 'upload',
       relationTo: 'media',
       label: 'IES Photometrics File',
+      admin: {
+        hidden: true,
+      },
     },
     {
       name: 'photometryIesFiles',
@@ -963,6 +990,9 @@ export const Products: CollectionConfig = {
       type: 'upload',
       relationTo: 'media',
       label: 'Light Spectrum Graph Image',
+      admin: {
+        hidden: true,
+      },
     },
     {
       name: 'lightSpectrumGraphs',
@@ -985,6 +1015,9 @@ export const Products: CollectionConfig = {
       type: 'upload',
       relationTo: 'media',
       label: 'Photometric Polar Diagram Image',
+      admin: {
+        hidden: true,
+      },
     },
     {
       name: 'photometricPolarDiagrams',
@@ -1001,6 +1034,9 @@ export const Products: CollectionConfig = {
       type: 'upload',
       relationTo: 'media',
       label: 'Beam Angle Diagram Image',
+      admin: {
+        hidden: true,
+      },
     },
     {
       name: 'beamAngleDiagrams',
