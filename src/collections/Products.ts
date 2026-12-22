@@ -817,9 +817,33 @@ export const Products: CollectionConfig = {
             if (!doc.photometryLdt && famLdt) {
               doc.photometryLdt = famLdt;
             }
-            const famIes = fam.photometryIes || (fam as any).photometryIesZip;
-            if (!doc.photometryIes && famIes) {
-              doc.photometryIes = famIes;
+            const hasProductIes = Boolean(
+              doc.photometryIes ||
+              (Array.isArray(doc.photometryIesFiles) && doc.photometryIesFiles.length > 0)
+            );
+            if (!hasProductIes) {
+              const famIes = fam.photometryIes || (fam as any).photometryIesZip;
+              if (famIes) {
+                doc.photometryIes = famIes;
+              }
+              if (Array.isArray((fam as any).photometryIesFiles) && (fam as any).photometryIesFiles.length > 0) {
+                doc.photometryIesFiles = (fam as any).photometryIesFiles;
+              }
+            }
+            // Auto-default polar & beam diagrams to family's default if not set on product
+            const hasProductPolar = Boolean(
+              doc.photometricPolarDiagram ||
+              (Array.isArray(doc.photometricPolarDiagrams) && doc.photometricPolarDiagrams.length > 0)
+            );
+            if (!hasProductPolar && Array.isArray((fam as any).photometricPolarDiagrams) && (fam as any).photometricPolarDiagrams.length > 0) {
+              doc.photometricPolarDiagrams = (fam as any).photometricPolarDiagrams;
+            }
+            const hasProductBeam = Boolean(
+              doc.beamAngleDiagram ||
+              (Array.isArray(doc.beamAngleDiagrams) && doc.beamAngleDiagrams.length > 0)
+            );
+            if (!hasProductBeam && Array.isArray((fam as any).beamAngleDiagrams) && (fam as any).beamAngleDiagrams.length > 0) {
+              doc.beamAngleDiagrams = (fam as any).beamAngleDiagrams;
             }
           }
         } catch (err) {
@@ -925,6 +949,16 @@ export const Products: CollectionConfig = {
       label: 'IES Photometrics File',
     },
     {
+      name: 'photometryIesFiles',
+      type: 'relationship',
+      relationTo: 'media',
+      hasMany: true,
+      label: 'IES Photometrics Files (Multiple)',
+      admin: {
+        description: 'Upload or select multiple IES photometric files (e.g. for different CCTs, wattages, or beam angles).',
+      },
+    },
+    {
       name: 'lightSpectrumGraph',
       type: 'upload',
       relationTo: 'media',
@@ -953,10 +987,30 @@ export const Products: CollectionConfig = {
       label: 'Photometric Polar Diagram Image',
     },
     {
+      name: 'photometricPolarDiagrams',
+      type: 'relationship',
+      relationTo: 'media',
+      hasMany: true,
+      label: 'Photometric Polar Diagrams (Multiple)',
+      admin: {
+        description: 'Upload or select multiple photometric polar diagram images (e.g. for different CCTs or beam angles).',
+      },
+    },
+    {
       name: 'beamAngleDiagram',
       type: 'upload',
       relationTo: 'media',
       label: 'Beam Angle Diagram Image',
+    },
+    {
+      name: 'beamAngleDiagrams',
+      type: 'relationship',
+      relationTo: 'media',
+      hasMany: true,
+      label: 'Beam Angle Diagrams (Multiple)',
+      admin: {
+        description: 'Upload or select multiple beam angle / illuminance cone diagram images.',
+      },
     },
     {
       name: 'techDocControlGear',

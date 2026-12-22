@@ -359,6 +359,36 @@ export const Families: CollectionConfig = {
       ],
     },
     {
+      name: 'photometryIesFiles',
+      type: 'relationship',
+      relationTo: 'media',
+      hasMany: true,
+      label: 'Default IES Photometrics Files (Multiple)',
+      admin: {
+        description: 'Upload or select multiple default IES photometric files for this family.',
+      },
+    },
+    {
+      name: 'photometricPolarDiagrams',
+      type: 'relationship',
+      relationTo: 'media',
+      hasMany: true,
+      label: 'Default Photometric Polar Diagrams (Multiple)',
+      admin: {
+        description: 'Upload or select multiple default photometric polar diagram images for this family.',
+      },
+    },
+    {
+      name: 'beamAngleDiagrams',
+      type: 'relationship',
+      relationTo: 'media',
+      hasMany: true,
+      label: 'Default Beam Angle Diagrams (Multiple)',
+      admin: {
+        description: 'Upload or select multiple default beam angle diagram images for this family.',
+      },
+    },
+    {
       name: 'selectedParameters',
       type: 'select',
       label: 'Visible Parameters (Filters & Columns)',

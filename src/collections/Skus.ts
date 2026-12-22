@@ -147,6 +147,16 @@ export const Skus: CollectionConfig = {
       label: 'IES Photometrics File',
     },
     {
+      name: 'photometryIesFiles',
+      type: 'relationship',
+      relationTo: 'media',
+      hasMany: true,
+      label: 'IES Photometrics Files (Multiple)',
+      admin: {
+        description: 'Optional SKU-level multiple IES photometric files override (e.g. for different CCTs or beam angles).',
+      },
+    },
+    {
       name: 'lightSpectrumGraph',
       type: 'upload',
       relationTo: 'media',
@@ -175,10 +185,30 @@ export const Skus: CollectionConfig = {
       label: 'Photometric Polar Diagram Image',
     },
     {
+      name: 'photometricPolarDiagrams',
+      type: 'relationship',
+      relationTo: 'media',
+      hasMany: true,
+      label: 'Photometric Polar Diagrams (Multiple)',
+      admin: {
+        description: 'Optional SKU-level multiple photometric polar diagram images override.',
+      },
+    },
+    {
       name: 'beamAngleDiagram',
       type: 'upload',
       relationTo: 'media',
       label: 'Beam Angle Diagram Image',
+    },
+    {
+      name: 'beamAngleDiagrams',
+      type: 'relationship',
+      relationTo: 'media',
+      hasMany: true,
+      label: 'Beam Angle Diagrams (Multiple)',
+      admin: {
+        description: 'Optional SKU-level multiple beam angle diagram images override.',
+      },
     },
     {
       name: 'specifications',

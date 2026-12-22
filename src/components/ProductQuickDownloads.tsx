@@ -15,9 +15,13 @@ interface ProductData {
   name: string;
   lightSpectrumGraph?: MediaObj | string | null;
   lightSpectrumGraphs?: (MediaObj | string)[] | null;
+  photometryIes?: MediaObj | string | null;
+  photometryIesFiles?: (MediaObj | string)[] | null;
   lineDrawing?: MediaObj | string | null;
   photometricPolarDiagram?: MediaObj | string | null;
+  photometricPolarDiagrams?: (MediaObj | string)[] | null;
   beamAngleDiagram?: MediaObj | string | null;
+  beamAngleDiagrams?: (MediaObj | string)[] | null;
   techDocLightSource?: MediaObj | string | null;
   techDocControlGear?: MediaObj | string | null;
   techDocContainingProduct?: MediaObj | string | null;
@@ -404,31 +408,104 @@ export const ProductQuickDownloads: React.FC = () => {
           </a>
         )}
 
-        {polarUrl && (
-          <a
-            href={polarUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            download
-            style={buttonStyle}
-          >
-            <span>Download Polar Diagram</span>
-            <span>↓</span>
-          </a>
-        )}
+        {polarUrl || (Array.isArray(product?.photometricPolarDiagrams) && product.photometricPolarDiagrams.length > 0) ? (() => {
+          const items: { url: string; label: string }[] = [];
+          const seen = new Set<string>();
+          const pushItem = (raw: MediaObj | string | null | undefined, idxLabel: string) => {
+            const u = getMediaUrl(raw);
+            if (!u || seen.has(u)) return;
+            seen.add(u);
+            const label = typeof raw === 'object' && raw && (raw.alt || raw.filename)
+              ? String(raw.alt || raw.filename)
+              : idxLabel;
+            items.push({ url: u, label });
+          };
+          if (Array.isArray(product?.photometricPolarDiagrams)) {
+            product.photometricPolarDiagrams.forEach((it, idx) => pushItem(it, `Polar Diagram ${idx + 1}`));
+          }
+          if (items.length === 0) pushItem(product?.photometricPolarDiagram, 'Download Polar Diagram');
+          return items.map((item, idx) => (
+            <a
+              key={`polar-${idx}`}
+              href={item.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              download
+              style={buttonStyle}
+            >
+              <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                {items.length > 1 ? `Download Polar: ${item.label}` : 'Download Polar Diagram'}
+              </span>
+              <span>↓</span>
+            </a>
+          ));
+        })() : null}
 
-        {beamUrl && (
-          <a
-            href={beamUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            download
-            style={buttonStyle}
-          >
-            <span>Download Beam Angle Diagram</span>
-            <span>↓</span>
-          </a>
-        )}
+        {beamUrl || (Array.isArray(product?.beamAngleDiagrams) && product.beamAngleDiagrams.length > 0) ? (() => {
+          const items: { url: string; label: string }[] = [];
+          const seen = new Set<string>();
+          const pushItem = (raw: MediaObj | string | null | undefined, idxLabel: string) => {
+            const u = getMediaUrl(raw);
+            if (!u || seen.has(u)) return;
+            seen.add(u);
+            const label = typeof raw === 'object' && raw && (raw.alt || raw.filename)
+              ? String(raw.alt || raw.filename)
+              : idxLabel;
+            items.push({ url: u, label });
+          };
+          if (Array.isArray(product?.beamAngleDiagrams)) {
+            product.beamAngleDiagrams.forEach((it, idx) => pushItem(it, `Beam Angle Diagram ${idx + 1}`));
+          }
+          if (items.length === 0) pushItem(product?.beamAngleDiagram, 'Download Beam Angle Diagram');
+          return items.map((item, idx) => (
+            <a
+              key={`beam-${idx}`}
+              href={item.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              download
+              style={buttonStyle}
+            >
+              <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                {items.length > 1 ? `Download Beam: ${item.label}` : 'Download Beam Angle Diagram'}
+              </span>
+              <span>↓</span>
+            </a>
+          ));
+        })() : null}
+
+        {(() => {
+          const items: { url: string; label: string }[] = [];
+          const seen = new Set<string>();
+          const pushItem = (raw: MediaObj | string | null | undefined, idxLabel: string) => {
+            const u = getMediaUrl(raw);
+            if (!u || seen.has(u)) return;
+            seen.add(u);
+            const label = typeof raw === 'object' && raw && (raw.alt || raw.filename)
+              ? String(raw.alt || raw.filename)
+              : idxLabel;
+            items.push({ url: u, label });
+          };
+          if (Array.isArray(product?.photometryIesFiles)) {
+            product.photometryIesFiles.forEach((it, idx) => pushItem(it, `IES File ${idx + 1}`));
+          }
+          if (items.length === 0) pushItem(product?.photometryIes, 'Download IES File');
+          return items.map((item, idx) => (
+            <a
+              key={`ies-${idx}`}
+              href={item.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              download
+              style={buttonStyle}
+            >
+              <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                {items.length > 1 ? `Download IES: ${item.label}` : 'Download IES File'}
+              </span>
+              <span>↓</span>
+            </a>
+          ));
+        })()}
       </div>
     </div>
   );
