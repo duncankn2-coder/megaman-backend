@@ -677,6 +677,24 @@ export async function processSkuBulkImport(
       await productsCollection.bulkWrite(productBulkOps, { ordered: false });
     }
 
+    // When re-uploading only General Data (no SKU sheet), propagate updated specifications to existing linked SKUs
+    if ((!skuXlsxBuffer || skuXlsxBuffer.length === 0) && productSpecsByIdMap.size > 0) {
+      const skuSpecSyncOps: any[] = [];
+      for (const [prodIdStr, prodSpecs] of productSpecsByIdMap.entries()) {
+        if (!prodSpecs) continue;
+        skuSpecSyncOps.push({
+          updateMany: {
+            filter: { product: { $in: [toObjectId(prodIdStr), prodIdStr] } },
+            update: { $set: { specifications: prodSpecs, updatedAt: now } },
+          },
+        });
+      }
+      if (skuSpecSyncOps.length > 0) {
+        await skusCollection.bulkWrite(skuSpecSyncOps, { ordered: false });
+        logs.push(`Synced updated specifications to existing SKUs for ${skuSpecSyncOps.length} products.`);
+      }
+    }
+
     logs.push(`Successfully loaded base models. Total active model mappings: ${parentProductsMap.size}`);
   } else {
     logs.push('No General Data spreadsheet provided. Parent product creation phase will be skipped.');

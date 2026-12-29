@@ -337,6 +337,8 @@ export function findHeadersRowIndex(rawRows: any[][]): number {
 }
 
 export const COLUMN_SYNONYMS: Record<string, string[]> = {
+  product_manager: ['pm', 'product manager', '产品经理'],
+  project_manager: ['project manager', '技术经理', '项目经理'],
   product_type: ['product type', 'category1', 'category2', 'category', '产品类型'],
   series_name: ['series name', 'series', 'family', '系列名'],
   customer: ['customer', '客户'],
@@ -354,10 +356,13 @@ export const COLUMN_SYNONYMS: Record<string, string[]> = {
   total_mains_efficacy_lmw: ['total mains efficacy ηtm (lm/w)', 'total mains efficacy ηtm', 'total mains efficacy', 'mains efficacy', 'total_mains_efficacy_lmw', 'efficacy', 'luminous efficacy', '光效'],
   cct_k: ['correlated colour temperature', 'colour temperature', 'color temp', 'cct', '色温'],
   ra: ['colour rendering index', 'cri', 'ra'],
+  cri_lower_80: ['if cri< 80', 'if cri < 80', 'cri< 80', 'cri < 80'],
   beam_angle: ['beam angle', 'beam', '光束角'],
   dimmable: ['dimmable', 'dim'],
   dimming_type: ['dimming type', 'dimming_type', 'dimming'],
   power_factor: ['power factor', 'pf'],
+  norminal_life_h: ['norminal life (h) as l**b** lifetime', 'nominal life (h)', 'norminal life (h)'],
+  switching_Cycles: ['switching cycles', 'number of switching cycles', '开关次数'],
   diameter_mm: ['diameter (mm)', 'diameter(mm)', 'diameter', 'diameter_mm', '直径'],
   length_mm: ['length (mm)', 'length(mm)', 'length', 'length_mm', '长度'],
   height_mm: ['height (mm)', 'height(mm)', 'height', 'height_mm', '高度'],
@@ -365,17 +370,35 @@ export const COLUMN_SYNONYMS: Record<string, string[]> = {
   recessed_cut_out_mm: ['recessed cut out (mm)', 'recessed cut out', 'recessed_cut_out_mm', '开孔尺寸'],
   net_weight_g: ['net weight (g)', 'net weight', 'net_weight_g', '净重'],
   shape: ['shape', '形状'],
+  fitting_colour: ['fitting color', 'fitting colour', 'housing colour', 'housing color'],
   housing_material: ['housing material', 'material', '外壳材质'],
   diffuser_material: ['diffuser material', 'cover material', 'diffuser', 'cover finish', '透光罩材质'],
   ip: ['ip rating', 'ip_rating', 'ipxx', '防护等级', 'ip'],
+  glow_wire: ['glow-wire', 'glow wire', '灼热丝'],
+  'type_terminal block': ['type of terminal block', 'terminal block'],
+  type_input_cable: ['input cable type', 'type of input cable'],
+  dc_input_compatable: ['dc input compatible', 'dc input compatable', 'dc输入兼容性'],
+  norminal_life_l70b50_h: ['norminal life (h) as l70b50 lifetime', 'l70b50 lifetime'],
+  mains_non_mains: ['type of light source [mains or non-mains]', 'mains or non-mains'],
+  directional_non_directional: ['type of light source [non-directional or directional]', 'non-directional or directional'],
+  cap_type: ['light source cap-type', 'cap-type', 'cap type', '灯头类型'],
+  colour_tuneable_light_source: ['colour-tuneable light source', 'colour tuneable light source'],
+  anti_glare_shield: ['anti-glare shield', 'anti glare shield'],
   energy_consumption_on_mode: ['energy consumption in on-mode', 'energy consumption on mode', 'energy_consumption_on_mode', '工作模式下的功耗'],
   light_source_useful_luminous_flux_lm: ['the useful luminous flux', 'the useful luminous flux (φuse)', 'light source useful luminous flux', '光源有效光通'],
+  light_source_rated_voltage_v: ['light source rated voltage'],
+  light_source_input_current_ma: ['light source input current'],
   light_source_on_mode_power_w: ['light source on-mode power', 'light source on mode power', 'light source on-mode power(pon)'],
   light_source_standby_power_w: ['light source standby power', 'light source standby power(psb)', '待机功率'],
   light_source_outer_dimensions_high_mm: ['light source outer dimensions (height)', 'light source outer dimensions height', 'light source height'],
   light_source_outer_dimensions_width_mm: ['light source outer dimensions (width)', 'light source outer dimensions width', 'light source width'],
   light_source_outer_dimensions_depth_mm: ['light source outer dimensions (depth)', 'light source outer dimensions depth', 'light source depth'],
+  claim_equivalent_power: ['claim of equivalent power'],
+  equivalent_power_w: ['if yes, equivalent power', 'equivalent power (w)', 'equivalent power'],
+  dls_peak_luminous_intensity_cd: ['directional light sources peak luminous intensity', 'peak luminous intensity'],
+  dls_beam_angle: ['directional light source beam angle'],
   r9_cri_value: ['r9 colour rendering index', 'r9 colour rendering index value', 'r9 cri', 'r9值', 'r9_cri_value'],
+  lumen_maintanance_factor_3600h: ['lumen maintenance factor at 3600 hours', 'lumen maintenance factor'],
   driver_model: ['driver model', 'driver_model', 'scg_driver_model_no', 'control gear model no', 'control gear model'],
   scg_max_output_power: ['maximum output power', 'max output power', 'scg_max_output_power', 'maximum output power (w)'],
   scg_efficiency_full_load: ['efficiency in full-load', 'efficiency in full load', 'efficiency full load', 'scg_efficiency_full_load'],
@@ -387,8 +410,18 @@ export const COLUMN_SYNONYMS: Record<string, string[]> = {
   scg_outer_dimensions_depth_mm: ['scg depth', 'scg_outer_dimensions_depth_mm', 'outer dimensions depth'],
   scg_mass_g: ['mass in grams', 'mass (g)', 'mass in gram', 'scg_mass_g'],
   scg_standards_compliance: ['standards compliance', 'standards_compliance', 'scg_standards_compliance'],
+  max_no_lum: ['max.no.of lum in a circuit', 'max. no. of lum', 'max no of lum', '最大级联数量'],
+  inrush_current_a: ['inrush current ipeak', 'inrush current (a)', 'inrush current'],
+  inrush_current_duration_uS: ['inrush current twidth', 'inrush current duration', 'inrush duration'],
+  mcb_b10: ['mcb:b10', 'mcb b10'],
+  mcb_b16: ['mcb:b16', 'mcb b16'],
+  mcb_c10: ['mcb:c10', 'mcb c10'],
+  mcb_c16: ['mcb:c16', 'mcb c16'],
   output_votage_fixture_v: ['output voltage', 'output voltage (v)', 'output voltage fixture', 'output_votage_fixture_v', 'output_voltage'],
   output_current_fixture_ma: ['output current', 'output current (ma)', 'output current fixture', 'output_current_fixture_ma', 'output_current'],
+  surge_voltage_l_n_v: ['surge voltage (l-n)', 'surge voltage l-n'],
+  surge_voltage_ln_g_v: ['surge voltage (ln-g)', 'surge voltage ln-g'],
+  performa_essentials: ['performa or essentials'],
 };
 
 export async function processXlsxToJson(xlsxBuffer: Buffer): Promise<any[]> {
@@ -406,7 +439,7 @@ export async function processXlsxToJson(xlsxBuffer: Buffer): Promise<any[]> {
 
   const sheet = workbook.Sheets[sheetName];
   // Parse rows as raw matrix (array of arrays)
-  const rawRows: any[][] = xlsx.utils.sheet_to_json(sheet, { header: 1 });
+  const rawRows: any[][] = xlsx.utils.sheet_to_json(sheet, { header: 1, defval: '' });
   
   if (rawRows.length < 5) {
     throw new Error('Spreadsheet structure invalid. Expected at least 4 header rows and 1 data row.');
@@ -415,15 +448,42 @@ export async function processXlsxToJson(xlsxBuffer: Buffer): Promise<any[]> {
   // Detect header row dynamically
   const headersRowIdx = findHeadersRowIndex(rawRows);
   const rawHeaders = rawRows[headersRowIdx] || [];
+  const rawSubHeaders = rawRows[headersRowIdx + 1] || [];
   const headers: string[] = [];
+  const subHeaders: string[] = [];
   for (let i = 0; i < rawHeaders.length; i++) {
     headers.push(String(rawHeaders[i] || '').replace(/\s+/g, ' ').trim().toLowerCase());
+    subHeaders.push(String(rawSubHeaders[i] || '').replace(/\s+/g, ' ').trim().toLowerCase());
   }
+
+  // Pre-compute chromaticity x / y column indices (both share Row 1 "Chromaticity coordinates (x and y)" and differ in Row 2)
+  const chromaticityIndices = headers
+    .map((h, idx) => (h.includes('chromaticity coordinates') ? idx : -1))
+    .filter((idx) => idx !== -1);
 
   // Dynamically map LUMINAIRE_KEYS to sheet columns
   const keyToExcelIndexMap = new Map<string, number>();
   for (let i = 0; i < LUMINAIRE_KEYS.length; i++) {
     const key = LUMINAIRE_KEYS[i];
+
+    if (key === 'chromaticity_coordinates_x' && chromaticityIndices.length > 0) {
+      const xIdx = chromaticityIndices.find(
+        (idx) => subHeaders[idx].includes('(x)') || subHeaders[idx].includes('色坐标(x)') || /\bx\b/.test(subHeaders[idx])
+      );
+      keyToExcelIndexMap.set(key, xIdx !== undefined ? xIdx : chromaticityIndices[0]);
+      continue;
+    }
+
+    if (key === 'chromaticity_coordinates_y' && chromaticityIndices.length > 0) {
+      const yIdx = chromaticityIndices.find(
+        (idx) => subHeaders[idx].includes('(y)') || subHeaders[idx].includes('色坐标(y)') || /\by\b/.test(subHeaders[idx])
+      );
+      keyToExcelIndexMap.set(
+        key,
+        yIdx !== undefined ? yIdx : (chromaticityIndices.length >= 2 ? chromaticityIndices[1] : -1)
+      );
+      continue;
+    }
 
     let matchedIndex = -1;
     const synonyms = COLUMN_SYNONYMS[key] || [];
@@ -452,11 +512,19 @@ export async function processXlsxToJson(xlsxBuffer: Buffer): Promise<any[]> {
 
     // 3. Fallback to clean key (e.g. replace underscore with space)
     if (matchedIndex === -1) {
-      const cleanKey = key.replace(/_/g, ' ');
+      const cleanKey = key.replace(/_/g, ' ').toLowerCase();
       if (key === 'ip') {
         matchedIndex = headers.findIndex(h => /\bip\b/i.test(h));
       } else {
         matchedIndex = headers.findIndex(h => h === cleanKey || h.includes(cleanKey));
+      }
+    }
+
+    // 4. Fallback to subHeaders (Row 2) for columns with empty Row 1 headers (e.g. project_manager)
+    if (matchedIndex === -1 && synonyms.length > 0) {
+      for (const syn of synonyms) {
+        matchedIndex = subHeaders.findIndex(sh => sh === syn || (syn.length > 2 && sh.includes(syn)));
+        if (matchedIndex !== -1) break;
       }
     }
 
