@@ -81,6 +81,17 @@ export const Batteries: CollectionConfig = {
       },
     },
     {
+      name: 'documentsOnly',
+      type: 'checkbox',
+      defaultValue: false,
+      label: 'Documents Only Mode (Hide All Other Content)',
+      admin: {
+        position: 'sidebar',
+        description:
+          'When checked, the frontend page hides all specifications, waste management info, and compatible luminaires, displaying only available documents for download.',
+      },
+    },
+    {
       name: 'qrCodePanel',
       type: 'ui',
       admin: {
