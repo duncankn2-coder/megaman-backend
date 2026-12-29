@@ -8,7 +8,11 @@ type ErrorCorrectionLevel = 'M' | 'Q' | 'H';
 
 export const BatteryQrDownload: React.FC = () => {
   const { id } = useDocumentInfo();
-  const codeValue = useFormFields(([fields]) => fields?.code?.value as string | undefined);
+  const codeValue = useFormFields(
+    ([fields]) =>
+      (fields?.batteryModelNo?.value as string | undefined) ||
+      (fields?.code?.value as string | undefined)
+  );
   const [ecLevel, setEcLevel] = useState<ErrorCorrectionLevel>('M');
   const [svgMarkup, setSvgMarkup] = useState<string>('');
   const [copied, setCopied] = useState<boolean>(false);
@@ -134,7 +138,7 @@ export const BatteryQrDownload: React.FC = () => {
             textAlign: 'center',
           }}
         >
-          Enter a Battery Code above (e.g. <strong>LA11158</strong>) to generate its downloadable QR code.
+          Enter a Battery Model No. above (e.g. <strong>LA11158</strong>) to generate its downloadable QR code.
         </div>
       ) : (
         <>

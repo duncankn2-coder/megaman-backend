@@ -4,8 +4,8 @@ import { revalidateFrontend } from '../utils/revalidateFrontend';
 export const Batteries: CollectionConfig = {
   slug: 'batteries',
   admin: {
-    useAsTitle: 'code',
-    defaultColumns: ['code', 'modelName', 'batteryCategory', 'chemistry', 'nominalVoltage', 'capacityAh', 'status', 'updatedAt'],
+    useAsTitle: 'batteryModelNo',
+    defaultColumns: ['batteryModelNo', 'modelName', 'batteryCategory', 'chemistry', 'nominalVoltage', 'capacityAh', 'status', 'updatedAt'],
     description:
       'Manage battery models for Regulation (EU) 2023/1542 QR code landing pages at https://megaman.cc/batteries/[code].',
   },
@@ -18,8 +18,18 @@ export const Batteries: CollectionConfig = {
   hooks: {
     beforeValidate: [
       ({ data }) => {
-        if (data && typeof data.code === 'string') {
-          data.code = data.code.trim().replace(/\s+/g, '');
+        if (!data) return data;
+        const cleanModelNo =
+          typeof data.batteryModelNo === 'string' ? data.batteryModelNo.trim().replace(/\s+/g, '') : '';
+        const cleanCode =
+          typeof data.code === 'string' ? data.code.trim().replace(/\s+/g, '') : '';
+
+        if (cleanModelNo) {
+          data.batteryModelNo = cleanModelNo;
+          data.code = cleanModelNo;
+        } else if (cleanCode) {
+          data.code = cleanCode;
+          data.batteryModelNo = cleanCode;
         }
         return data;
       },
@@ -47,14 +57,14 @@ export const Batteries: CollectionConfig = {
     {
       name: 'code',
       type: 'text',
-      required: true,
       unique: true,
       index: true,
       label: 'Battery Code (URL Slug)',
       admin: {
         position: 'sidebar',
+        readOnly: true,
         description:
-          'Permanent code used in https://megaman.cc/batteries/[code] (e.g. LA11158). Do not change after printing on labels.',
+          'Auto-synced from Battery Model No. Used in https://megaman.cc/batteries/[code] (e.g. LA11158).',
       },
     },
     {
@@ -87,10 +97,21 @@ export const Batteries: CollectionConfig = {
           label: 'General Information (Annex VI, Part A)',
           fields: [
             {
-              name: 'modelName',
+              name: 'batteryModelNo',
               type: 'text',
               required: true,
-              label: 'Battery Model Name',
+              unique: true,
+              index: true,
+              label: 'Battery Model No.',
+              admin: {
+                description:
+                  'Compulsory. Also used as the Battery Code / URL slug (e.g. LA11158 -> https://megaman.cc/batteries/LA11158).',
+              },
+            },
+            {
+              name: 'modelName',
+              type: 'text',
+              label: 'Battery Model Name (Optional)',
               admin: {
                 description: 'e.g. LiFePO4 4IFpR27/71-2 12.8V 8.0Ah 102.4Wh',
               },
@@ -158,8 +179,7 @@ export const Batteries: CollectionConfig = {
                 {
                   name: 'chemistry',
                   type: 'text',
-                  required: true,
-                  label: 'Battery Chemistry',
+                  label: 'Battery Chemistry (Optional)',
                   admin: { width: '50%', description: 'e.g. LiFePO4 (Lithium Iron Phosphate)' },
                 },
                 {
@@ -293,6 +313,32 @@ export const Batteries: CollectionConfig = {
               type: 'upload',
               relationTo: 'media',
               label: 'Safety Data Sheet / SDS (PDF, optional)',
+            },
+            {
+              name: 'additionalDocuments',
+              type: 'array',
+              label: 'Additional PDF Documents',
+              admin: {
+                description: 'Upload additional PDF files. The Document Name will be shown as the download hyperlink text.',
+              },
+              fields: [
+                {
+                  name: 'documentName',
+                  type: 'text',
+                  required: true,
+                  label: 'Document Name',
+                  admin: {
+                    description: 'Displayed as the hyperlink text for downloading the PDF.',
+                  },
+                },
+                {
+                  name: 'file',
+                  type: 'upload',
+                  relationTo: 'media',
+                  required: true,
+                  label: 'PDF File',
+                },
+              ],
             },
             {
               name: 'transportReport',
