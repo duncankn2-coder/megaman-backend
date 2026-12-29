@@ -278,7 +278,12 @@ export function cleanValue(val: any, key: string): any {
 
   if (numericFields.has(key)) {
     if (typeof val === 'number') return val;
-    
+
+    // Preserve multi-value, range, or conditional strings (e.g. "90/70/50", "3000/4000/5700", "55~250", ">0.9 @23W")
+    if (/[\/~@,;+]/.test(strVal)) {
+      return strVal.trim();
+    }
+
     // Attempt parsing float/int after stripping symbols
     const cleanedNumStr = strVal.replace(/[^\d.-]/g, '');
     const parsed = Number(cleanedNumStr);
