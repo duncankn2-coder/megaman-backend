@@ -83,7 +83,7 @@ export const Batteries: CollectionConfig = {
     {
       name: 'documentsOnly',
       type: 'checkbox',
-      defaultValue: false,
+      defaultValue: true,
       label: 'Documents Only Mode (Hide All Other Content)',
       admin: {
         position: 'sidebar',
