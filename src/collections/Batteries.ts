@@ -109,6 +109,32 @@ export const Batteries: CollectionConfig = {
               },
             },
             {
+              name: 'additionalDocuments',
+              type: 'array',
+              label: 'Additional PDF Documents',
+              admin: {
+                description: 'Upload additional PDF files. The Document Name will be shown as the download hyperlink text.',
+              },
+              fields: [
+                {
+                  name: 'documentName',
+                  type: 'text',
+                  required: true,
+                  label: 'Document Name',
+                  admin: {
+                    description: 'Displayed as the hyperlink text for downloading the PDF.',
+                  },
+                },
+                {
+                  name: 'file',
+                  type: 'upload',
+                  relationTo: 'media',
+                  required: true,
+                  label: 'PDF File',
+                },
+              ],
+            },
+            {
               name: 'modelName',
               type: 'text',
               label: 'Battery Model Name (Optional)',
@@ -313,32 +339,6 @@ export const Batteries: CollectionConfig = {
               type: 'upload',
               relationTo: 'media',
               label: 'Safety Data Sheet / SDS (PDF, optional)',
-            },
-            {
-              name: 'additionalDocuments',
-              type: 'array',
-              label: 'Additional PDF Documents',
-              admin: {
-                description: 'Upload additional PDF files. The Document Name will be shown as the download hyperlink text.',
-              },
-              fields: [
-                {
-                  name: 'documentName',
-                  type: 'text',
-                  required: true,
-                  label: 'Document Name',
-                  admin: {
-                    description: 'Displayed as the hyperlink text for downloading the PDF.',
-                  },
-                },
-                {
-                  name: 'file',
-                  type: 'upload',
-                  relationTo: 'media',
-                  required: true,
-                  label: 'PDF File',
-                },
-              ],
             },
             {
               name: 'transportReport',
