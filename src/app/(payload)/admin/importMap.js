@@ -24,6 +24,7 @@ import { BlockquoteFeatureClient as BlockquoteFeatureClient_e70f5e05f09f93e00b99
 import { HorizontalRuleFeatureClient as HorizontalRuleFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { InlineToolbarFeatureClient as InlineToolbarFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { BatteryQrDownload as BatteryQrDownload_140859cf785b2f4625d6e86a7fed3248 } from '../../../components/BatteryQrDownload'
+import { XchangeQrDownload as XchangeQrDownload_4bb2a74d9f70c7c084f29b86dbd782c0 } from '../../../components/XchangeQrDownload'
 import { MegamanIcon as MegamanIcon_ae080389030ae6c49d5ea9f78f54c8f0 } from '../../../components/MegamanLogo'
 import { MegamanLogo as MegamanLogo_ae080389030ae6c49d5ea9f78f54c8f0 } from '../../../components/MegamanLogo'
 import { BulkImportLink as BulkImportLink_d09031a738eeafa57af91f279036612b } from '../../../components/BulkImportLink'
@@ -56,6 +57,7 @@ export const importMap = {
   "@payloadcms/richtext-lexical/client#HorizontalRuleFeatureClient": HorizontalRuleFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/richtext-lexical/client#InlineToolbarFeatureClient": InlineToolbarFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "/components/BatteryQrDownload#BatteryQrDownload": BatteryQrDownload_140859cf785b2f4625d6e86a7fed3248,
+  "/components/XchangeQrDownload#XchangeQrDownload": XchangeQrDownload_4bb2a74d9f70c7c084f29b86dbd782c0,
   "/components/MegamanLogo#MegamanIcon": MegamanIcon_ae080389030ae6c49d5ea9f78f54c8f0,
   "/components/MegamanLogo#MegamanLogo": MegamanLogo_ae080389030ae6c49d5ea9f78f54c8f0,
   "/components/BulkImportLink#BulkImportLink": BulkImportLink_d09031a738eeafa57af91f279036612b,
