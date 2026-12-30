@@ -29,3 +29,21 @@ table th {
   display: inline-flex !important;
   align-items: center;
 }
+
+/* Battery-themed background on the Batteries dashboard card */
+#card-batteries {
+  background-color: #f0f9ff;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 52' fill='none'%3E%3Crect x='4' y='8' width='76' height='36' rx='6' stroke='%23009fe3' stroke-opacity='0.22' stroke-width='3'/%3E%3Crect x='80' y='18' width='8' height='16' rx='2.5' fill='%23009fe3' fill-opacity='0.22'/%3E%3Crect x='11' y='14' width='16' height='24' rx='2' fill='%23009fe3' fill-opacity='0.14'/%3E%3Crect x='31' y='14' width='16' height='24' rx='2' fill='%23009fe3' fill-opacity='0.14'/%3E%3Crect x='51' y='14' width='16' height='24' rx='2' fill='%23009fe3' fill-opacity='0.14'/%3E%3Cpath d='M45 16L37 27h7l-2 9 8-11h-7l2-9z' fill='%23005288' fill-opacity='0.24'/%3E%3C/svg%3E"),
+    linear-gradient(135deg, rgba(0, 159, 227, 0.08) 0%, rgba(0, 82, 136, 0.04) 100%);
+  background-repeat: no-repeat, no-repeat;
+  background-position: right 48px center, center;
+  background-size: 84px auto, cover;
+  border-color: rgba(0, 159, 227, 0.35);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+#card-batteries:hover {
+  border-color: #009fe3;
+  box-shadow: 0 2px 10px rgba(0, 82, 136, 0.08);
+}
