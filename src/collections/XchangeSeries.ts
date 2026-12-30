@@ -139,20 +139,29 @@ export const XchangeSeries: CollectionConfig = {
       label: 'Luminaire Models',
       admin: {
         description:
-          'Add each luminaire Model No. (e.g. FDL78000) along with its compatible Xchange light source module(s) and user manual PDF(s).',
+          'Select the luminaire model(s) from Products, then select their compatible Xchange light source module(s) and upload user manual PDF(s).',
       },
       fields: [
+        {
+          name: 'luminaireModels',
+          type: 'relationship',
+          relationTo: 'products',
+          hasMany: true,
+          label: 'Products (Luminaire Models)',
+          admin: {
+            description: 'Select one or more luminaire models from the Products database.',
+          },
+        },
         {
           type: 'row',
           fields: [
             {
               name: 'modelNo',
               type: 'text',
-              required: true,
-              label: 'Model No.',
+              label: 'Custom Model No. (Optional)',
               admin: {
                 width: '50%',
-                description: 'Typed manually by staff, e.g. FDL78000',
+                description: 'Optional fallback if a model is not yet in Products (e.g. FDL78000).',
               },
             },
             {
@@ -167,46 +176,14 @@ export const XchangeSeries: CollectionConfig = {
           ],
         },
         {
-          name: 'compatibleLightSources',
-          type: 'array',
+          name: 'compatibleModules',
+          type: 'relationship',
+          relationTo: 'products',
+          hasMany: true,
           label: 'Compatible Light Sources (Xchange Modules)',
-          fields: [
-            {
-              name: 'product',
-              type: 'relationship',
-              relationTo: 'products',
-              required: true,
-              label: 'Select Xchange Module (from Products)',
-              admin: {
-                description: 'Search and select the compatible Xchange light source model from the database.',
-              },
-            },
-            {
-              name: 'moduleName',
-              type: 'text',
-              label: 'Custom Summary / Specs Override (Optional)',
-              admin: {
-                description: 'Leave blank to auto-display specs from the selected product.',
-              },
-            },
-            {
-              name: 'notes',
-              type: 'textarea',
-              label: 'Compatibility / Replacement Notes (Optional)',
-            },
-            {
-              name: 'image',
-              type: 'upload',
-              relationTo: 'media',
-              label: 'Module Image Override (Optional)',
-            },
-            {
-              name: 'datasheet',
-              type: 'upload',
-              relationTo: 'media',
-              label: 'Module Spec / Datasheet PDF Override (Optional)',
-            },
-          ],
+          admin: {
+            description: 'Select the compatible Xchange light source module(s) from the Products database.',
+          },
         },
         {
           name: 'userManuals',
@@ -270,44 +247,6 @@ export const XchangeSeries: CollectionConfig = {
               label: 'Driver Datasheet / Manual PDF (Optional)',
             },
           ],
-        },
-      ],
-    },
-    {
-      name: 'technicalSupport',
-      type: 'group',
-      label: 'Technical Support Contact',
-      fields: [
-        {
-          type: 'row',
-          fields: [
-            {
-              name: 'email',
-              type: 'text',
-              label: 'Support Email',
-              defaultValue: 'info@megaman.cc',
-              admin: { width: '50%' },
-            },
-            {
-              name: 'phone',
-              type: 'text',
-              label: 'Support Phone (Optional)',
-              admin: { width: '50%' },
-            },
-          ],
-        },
-        {
-          name: 'website',
-          type: 'text',
-          label: 'Website',
-          defaultValue: 'https://megaman.cc',
-        },
-        {
-          name: 'notes',
-          type: 'textarea',
-          label: 'Support Information',
-          defaultValue:
-            'For installation assistance, compatible Xchange spare modules, or warranty enquiries, please contact MEGAMAN® technical support.',
         },
       ],
     },
