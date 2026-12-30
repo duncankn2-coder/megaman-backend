@@ -172,28 +172,22 @@ export const XchangeSeries: CollectionConfig = {
           label: 'Compatible Light Sources (Xchange Modules)',
           fields: [
             {
-              type: 'row',
-              fields: [
-                {
-                  name: 'moduleCode',
-                  type: 'text',
-                  required: true,
-                  label: 'Xchange Module Code / Model No.',
-                  admin: {
-                    width: '50%',
-                    description: 'e.g. XCD0108A0v02-dl/ds/sc',
-                  },
-                },
-                {
-                  name: 'moduleName',
-                  type: 'text',
-                  label: 'Specifications / Summary (Optional)',
-                  admin: {
-                    width: '50%',
-                    description: 'e.g. 17.5W · 3000K/4000K/5700K · CRI 80',
-                  },
-                },
-              ],
+              name: 'product',
+              type: 'relationship',
+              relationTo: 'products',
+              required: true,
+              label: 'Select Xchange Module (from Products)',
+              admin: {
+                description: 'Search and select the compatible Xchange light source model from the database.',
+              },
+            },
+            {
+              name: 'moduleName',
+              type: 'text',
+              label: 'Custom Summary / Specs Override (Optional)',
+              admin: {
+                description: 'Leave blank to auto-display specs from the selected product.',
+              },
             },
             {
               name: 'notes',
@@ -204,13 +198,13 @@ export const XchangeSeries: CollectionConfig = {
               name: 'image',
               type: 'upload',
               relationTo: 'media',
-              label: 'Module Image (Optional)',
+              label: 'Module Image Override (Optional)',
             },
             {
               name: 'datasheet',
               type: 'upload',
               relationTo: 'media',
-              label: 'Module Spec / Datasheet PDF (Optional)',
+              label: 'Module Spec / Datasheet PDF Override (Optional)',
             },
           ],
         },
