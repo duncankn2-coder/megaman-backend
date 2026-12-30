@@ -914,16 +914,6 @@ export const Products: CollectionConfig = {
       },
     },
     {
-      name: 'productQrCode',
-      type: 'ui',
-      admin: {
-        position: 'sidebar',
-        components: {
-          Field: '/components/ProductQrDownload#ProductQrDownload',
-        },
-      },
-    },
-    {
       name: 'description',
       type: 'textarea',
     },
