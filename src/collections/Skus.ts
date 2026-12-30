@@ -261,5 +261,15 @@ export const Skus: CollectionConfig = {
       type: 'json',
       label: 'SKU Specifications',
     },
+    {
+      name: 'productQrCode',
+      type: 'ui',
+      admin: {
+        position: 'sidebar',
+        components: {
+          Field: '/components/ProductQrDownload#ProductQrDownload',
+        },
+      },
+    },
   ],
 };

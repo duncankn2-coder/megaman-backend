@@ -1,4 +1,5 @@
 import { ProductQuickDownloads as ProductQuickDownloads_18190c027c08887717fe40ffb56775ab } from '../../../components/ProductQuickDownloads'
+import { ProductQrDownload as ProductQrDownload_98fd7c912c836fac3b2f2316f3b62f10 } from '../../../components/ProductQrDownload'
 import { RscEntryLexicalCell as RscEntryLexicalCell_44fe37237e0ebf4470c9990d8cb7b07e } from '@payloadcms/richtext-lexical/rsc'
 import { RscEntryLexicalField as RscEntryLexicalField_44fe37237e0ebf4470c9990d8cb7b07e } from '@payloadcms/richtext-lexical/rsc'
 import { AlignFeatureClient as AlignFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
@@ -31,6 +32,7 @@ import { VercelBlobClientUploadHandler as VercelBlobClientUploadHandler_16c82c5e
 
 export const importMap = {
   "/components/ProductQuickDownloads#ProductQuickDownloads": ProductQuickDownloads_18190c027c08887717fe40ffb56775ab,
+  "/components/ProductQrDownload#ProductQrDownload": ProductQrDownload_98fd7c912c836fac3b2f2316f3b62f10,
   "@payloadcms/richtext-lexical/rsc#RscEntryLexicalCell": RscEntryLexicalCell_44fe37237e0ebf4470c9990d8cb7b07e,
   "@payloadcms/richtext-lexical/rsc#RscEntryLexicalField": RscEntryLexicalField_44fe37237e0ebf4470c9990d8cb7b07e,
   "@payloadcms/richtext-lexical/client#AlignFeatureClient": AlignFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
