@@ -218,6 +218,63 @@ export const XchangeSeries: CollectionConfig = {
           ],
         },
         {
+          name: 'userManualImages',
+          type: 'array',
+          label: 'User Manuals (Images — JPG, PNG, GIF) (Optional)',
+          admin: {
+            description: 'Optional visual instruction sheets or animated GIFs displayed inside the User Manual section.',
+          },
+          fields: [
+            {
+              name: 'title',
+              type: 'text',
+              label: 'Image Title / Caption (Optional)',
+            },
+            {
+              name: 'image',
+              type: 'upload',
+              relationTo: 'media',
+              required: true,
+              label: 'Image File (JPG / PNG / GIF)',
+            },
+            {
+              name: 'notes',
+              type: 'textarea',
+              label: 'Notes / Instructions (Optional)',
+            },
+          ],
+        },
+        {
+          name: 'instructionVideos',
+          type: 'array',
+          label: 'Instruction Videos (YouTube) (Optional)',
+          admin: {
+            description: 'Add one or more YouTube links (watch, youtu.be, shorts, or embed URLs) to show an Instruction Video window.',
+          },
+          fields: [
+            {
+              name: 'title',
+              type: 'text',
+              defaultValue: 'Instruction Video',
+              label: 'Video Title (Optional)',
+            },
+            {
+              name: 'youtubeUrl',
+              type: 'text',
+              required: true,
+              label: 'YouTube Video URL',
+              admin: {
+                description: 'e.g. https://www.youtube.com/watch?v=... or https://youtu.be/...',
+              },
+            },
+            {
+              name: 'notes',
+              type: 'textarea',
+              label: 'Video Description (Optional)',
+            },
+          ],
+        },
+        {
           name: 'replacementDrivers',
           type: 'array',
           label: 'Replacement Drivers (Optional)',
